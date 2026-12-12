@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERGOEXPRESS, C.A. | Soluciones Globales en Seguridad, Ergonomía e Higiene</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tealcorp: {
+              DEFAULT: '#006064',
+              dark: '#004448',
+              darker: '#003235',
+              light: '#E0F2F1',
+              mist: '#F2F7F8'
+            },
+            techsilver: {
+              DEFAULT: '#CFD8DC',
+              light: '#ECEFF1',
+              dark: '#90A4AE'
+            }
+          },
+          fontFamily: {
+            sans: ['Barlow', 'Arial', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Barlow', Arial, Roboto, sans-serif; color: #1A2B2E; background-color: #FFFFFF; }
+    .brand-heading { font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; }
+    .logo-clear-space { padding: 6px; }
+    .tab-active { background-color: #006064; color: #FFFFFF; border-color: #006064; }
+    .tab-inactive { background-color: #FFFFFF; color: #006064; border-color: #CFD8DC; }
+    .tab-inactive:hover { background-color: #F2F7F8; }
+    .cat-active { background-color: #006064; color: #FFFFFF; border-color: #006064; }
+    .cat-inactive { background-color: #F2F7F8; color: #004448; border-color: #CFD8DC; }
+    .cat-inactive:hover { background-color: #E0F2F1; }
+
+    /* Print Styles for Official Corporate Quote */
+    @media print {
+      body * { visibility: hidden !important; }
+      #quote-print-area, #quote-print-area * { visibility: visible !important; }
+      #quote-print-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 18px !important;
+        background: #FFFFFF !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-tealcorp selection:text-white">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2 max-w-sm no-print"></div>
+
+  <!-- TOP CORPORATE BAR -->
+  <div class="bg-tealcorp-darker text-white text-xs py-2 px-4 border-b border-tealcorp no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-techsilver">
+        <span class="font-semibold text-white">RIF: J-50251246-2</span>
+        <span class="hidden sm:inline">•</span>
+        <span class="hidden sm:inline">San Joaquín, Carabobo, Venezuela · Cobertura Nacional</span>
+        <span class="hidden md:inline">•</span>
+        <a href="tel:+584244736489" class="hover:text-white transition-colors">+58 424-4736489 / +58 412-4116804</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="mailto:ergoexpressca@gmail.com" class="hidden sm:inline-flex items-center gap-1 text-techsilver hover:text-white transition-colors">
+          <i data-lucide="mail" class="w-3 h-3"></i>
+          <span>ergoexpressca@gmail.com</span>
+        </a>
+        <button id="btn-lang-toggle" type="button" class="px-2.5 py-0.5 rounded border border-techsilver/40 hover:bg-tealcorp text-white font-semibold tracking-wide transition-colors">
+          EN / ES
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-techsilver shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-3 h-20">
+        <!-- Brand Logo -->
+        <a href="#inicio" class="flex items-center gap-2.5 group shrink-0">
+          <div class="logo-clear-space">
+            <img src="assets/logo.png" alt="Logo ERGOEXPRESS, C.A." class="w-12 h-12 xl:w-14 xl:h-14 object-contain" />
+          </div>
+          <div class="leading-tight">
+            <div class="brand-heading text-tealcorp text-lg xl:text-xl tracking-wide whitespace-nowrap">ERGOEXPRESS, C.A.</div>
+            <div class="text-[10px] xl:text-[11px] font-semibold text-slate-500 uppercase tracking-wide whitespace-nowrap" data-i18n="tagline">
+              Seguridad, Ergonomía e Higiene
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-semibold text-slate-700 whitespace-nowrap">
+          <a href="#nosotros" class="hover:text-tealcorp transition-colors" data-i18n="nav_about">Identidad</a>
+          <a href="#especialidades" class="hover:text-tealcorp transition-colors" data-i18n="nav_services">Especialidades</a>
+          <a href="#metodologia" class="hover:text-tealcorp transition-colors" data-i18n="nav_method">Metodología</a>
+          <a href="#cotizador" class="hover:text-tealcorp transition-colors text-tealcorp font-bold" data-i18n="nav_quote">Solicitudes</a>
+          <a href="#contacto" class="hover:text-tealcorp transition-colors" data-i18n="nav_contact">Contacto</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="hidden md:flex items-center gap-2 shrink-0">
+          <button id="btn-open-history" type="button" class="relative inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg border border-techsilver text-tealcorp hover:bg-tealcorp-mist text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>Solicitudes</span>
+            <span id="history-count-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-tealcorp text-white text-xs font-bold">0</span>
+          </button>
+          <a href="#cotizador" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-tealcorp hover:bg-tealcorp-dark text-white text-xs xl:text-sm font-bold uppercase tracking-wide whitespace-nowrap shadow-sm transition-colors">
+            <i data-lucide="calculator" class="w-4 h-4"></i>
+            <span data-i18n="cta_quote">Solicitar Estudio</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="btn-mobile-menu" type="button" aria-label="Abrir menú" class="lg:hidden p-2 rounded-lg border border-techsilver text-tealcorp hover:bg-tealcorp-mist">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-techsilver px-4 py-4 space-y-3">
+      <a href="#nosotros" class="mobile-nav-link block py-1.5 font-semibold text-slate-700 hover:text-tealcorp">Identidad y Propuesta</a>
+      <a href="#especialidades" class="mobile-nav-link block py-1.5 font-semibold text-slate-700 hover:text-tealcorp">Especialidades Técnicas</a>
+      <a href="#metodologia" class="mobile-nav-link block py-1.5 font-semibold text-slate-700 hover:text-tealcorp">Metodología y Sectores</a>
+      <a href="#cotizador" class="mobile-nav-link block py-1.5 font-bold text-tealcorp">Solicitud de Estudios</a>
+      <a href="#contacto" class="mobile-nav-link block py-1.5 font-semibold text-slate-700 hover:text-tealcorp">Contacto Corporativo</a>
+      <div class="pt-2 border-t border-techsilver flex flex-wrap gap-2">
+        <button id="btn-open-history-mobile" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-techsilver text-tealcorp font-semibold text-sm">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Mis Solicitudes</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="inicio" class="relative bg-tealcorp-darker text-white overflow-hidden no-print">
+    <div class="absolute inset-0">
+      <img src="assets/hero-industrial.jpg" alt="Ingeniera especialista de ERGOEXPRESS en planta industrial" class="w-full h-full object-cover opacity-30" />
+      <div class="absolute inset-0 bg-gradient-to-r from-tealcorp-darker via-tealcorp-dark/90 to-tealcorp/70"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-techsilver/30 text-techsilver text-xs font-semibold uppercase tracking-wider">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-300"></i>
+            <span data-i18n="hero_badge">LOPCYMAT · INPSASEL · COVENIN (SENCAMER) · ISO 45001 · NIOSH · ACGIH</span>
+          </div>
+
+          <h1 class="brand-heading text-3xl sm:text-5xl leading-tight text-white" data-i18n="hero_title">
+            SOLUCIONES INTEGRALES EN SEGURIDAD, SALUD LABORAL, ERGONOMÍA E HIGIENE
+          </h1>
+
+          <p class="text-base sm:text-lg text-techsilver-light leading-relaxed max-w-2xl" data-i18n="hero_subtitle">
+            Su aliado estratégico técnico-legal y tecnológico en Venezuela. Garantizamos cumplimiento normativo auditable, continuidad operativa sin multas y aterrizaje normativo (Soft-Landing SST) en 72 horas para empresas consolidadas y nuevos inversionistas.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#cotizador" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white text-tealcorp hover:bg-techsilver-light font-extrabold uppercase tracking-wide text-sm shadow-lg transition-colors">
+              <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+              <span data-i18n="hero_cta1">Solicitar Estudios en Línea</span>
+            </a>
+            <button id="btn-fast-track" type="button" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border-2 border-techsilver text-white hover:bg-white/10 font-bold uppercase tracking-wide text-sm transition-colors">
+              <i data-lucide="zap" class="w-5 h-5 text-amber-300"></i>
+              <span data-i18n="hero_cta2">Diagnóstico Rápido 72h</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-xl">
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white">72 h</div>
+              <div class="text-xs text-techsilver uppercase tracking-wide">Diagnóstico Inicial SST</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white">36+</div>
+              <div class="text-xs text-techsilver uppercase tracking-wide">Metodologías Ergonómicas</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white">100%</div>
+              <div class="text-xs text-techsilver uppercase tracking-wide">Equipos Calibrados</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Quick Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-7 shadow-2xl border border-techsilver">
+            <div class="flex items-center gap-4 pb-5 border-b border-techsilver">
+              <img src="assets/logo.png" alt="Sello ERGOEXPRESS" class="w-20 h-20 object-contain shrink-0" />
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded bg-tealcorp-light text-tealcorp text-[11px] font-bold uppercase tracking-wider">Atención Comercial Directa</span>
+                <h2 class="brand-heading text-tealcorp text-lg mt-1">ATENCIÓN INMEDIATA B2B</h2>
+                <p class="text-xs text-slate-600">Solicite sus estudios técnicos y reciba cotización formal adaptada a su ubicación</p>
+              </div>
+            </div>
+
+            <div class="space-y-3.5 py-5 text-sm">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-tealcorp-mist text-tealcorp flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="factory" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-tealcorp">Empresas Operando en Venezuela</div>
+                  <p class="text-xs text-slate-600">Continuidad operativa, cero sanciones ante INPSASEL y optimización de costos sin detener líneas.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-tealcorp-mist text-tealcorp flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="globe" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-tealcorp">Nuevos Inversionistas y Contratistas</div>
+                  <p class="text-xs text-slate-600">Puente técnico entre ISO 45001 / NIOSH / ACGIH / OSHA y la legislación venezolana desde el Día 1.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-tealcorp-mist text-tealcorp flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="cpu" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-tealcorp">Tecnología Propia In-House</div>
+                  <p class="text-xs text-slate-600">Software ERGOEXPRESS y Ecosistema Digital SST 360° Pro con reportes auditables en PDF.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-techsilver flex items-center justify-between text-xs text-slate-600">
+              <span>Cobertura: <strong class="text-tealcorp">Todo el Territorio Nacional</strong></span>
+              <a href="#cotizador" class="font-bold text-tealcorp hover:underline inline-flex items-center gap-1">
+                <span>Solicitar Estudios</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRATEGIC PLATFORM & DUAL TRACK -->
+  <section id="nosotros" class="py-16 sm:py-20 bg-white no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-tealcorp">01 · Plataforma Estratégica</span>
+        <h2 class="brand-heading text-2xl sm:text-4xl text-tealcorp mt-1" data-i18n="about_title">
+          IDENTIDAD CORPORATIVA Y PROPUESTA DE VALOR
+        </h2>
+        <p class="mt-3 text-slate-600 text-base leading-relaxed">
+          ERGOEXPRESS, C.A. es una firma venezolana líder en seguridad industrial, salud ocupacional, ergonomía e higiene ocupacional. Nuestra comunicación y ejecución técnica combinan la autoridad del experto con la empatía del aliado estratégico.
+        </p>
+      </div>
+
+      <!-- Mission & Vision -->
+      <div class="grid md:grid-cols-2 gap-6 mt-10">
+        <div class="p-6 sm:p-8 rounded-2xl bg-tealcorp-mist border-t-4 border-tealcorp">
+          <div class="flex items-center gap-2.5 text-tealcorp font-bold uppercase tracking-wide text-sm">
+            <i data-lucide="target" class="w-5 h-5"></i>
+            <span>Nuestra Misión</span>
+          </div>
+          <p class="mt-3 text-slate-700 leading-relaxed">
+            Proveer servicios integrales de seguridad y salud que permitan a nuestros aliados comerciales cumplir con las exigencias técnico-legales vigentes, fortaleciendo su competitividad y resaltando su responsabilidad social empresarial.
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8 rounded-2xl bg-tealcorp-mist border-t-4 border-tealcorp">
+          <div class="flex items-center gap-2.5 text-tealcorp font-bold uppercase tracking-wide text-sm">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+            <span>Nuestra Visión</span>
+          </div>
+          <p class="mt-3 text-slate-700 leading-relaxed">
+            Posicionarnos como el referente en el mercado global, agregando valor a la gestión empresarial mediante alternativas de negocio innovadoras que optimicen recursos y superen expectativas.
+          </p>
+        </div>
+      </div>
+
+      <!-- 6 Corporate Values -->
+      <div class="mt-8 flex flex-wrap gap-2.5">
+        <span class="px-4 py-2 rounded-lg bg-tealcorp text-white text-xs sm:text-sm font-semibold">Compromiso y Responsabilidad</span>
+        <span class="px-4 py-2 rounded-lg bg-tealcorp text-white text-xs sm:text-sm font-semibold">Confianza y Confidencialidad</span>
+        <span class="px-4 py-2 rounded-lg bg-tealcorp text-white text-xs sm:text-sm font-semibold">Lealtad e Iniciativa</span>
+        <span class="px-4 py-2 rounded-lg bg-tealcorp text-white text-xs sm:text-sm font-semibold">Creatividad e Innovación</span>
+        <span class="px-4 py-2 rounded-lg bg-tealcorp text-white text-xs sm:text-sm font-semibold">Constancia y Cumplimiento</span>
+        <span class="px-4 py-2 rounded-lg bg-tealcorp text-white text-xs sm:text-sm font-semibold">Calidad de Servicio</span>
+      </div>
+
+      <!-- 4 Pillars -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+        <div class="p-5 rounded-xl border border-techsilver bg-white hover:border-tealcorp transition-colors">
+          <i data-lucide="badge-dollar-sign" class="w-7 h-7 text-tealcorp mb-3"></i>
+          <h3 class="font-bold text-tealcorp text-base">Tarifas Competitivas y Flexibles</h3>
+          <p class="text-sm text-slate-600 mt-1.5">Estructuras de costos adaptadas a la realidad del mercado venezolano y a presupuestos de proyectos multinacionales.</p>
+        </div>
+        <div class="p-5 rounded-xl border border-techsilver bg-white hover:border-tealcorp transition-colors">
+          <i data-lucide="users" class="w-7 h-7 text-tealcorp mb-3"></i>
+          <h3 class="font-bold text-tealcorp text-base">Equipo Multidisciplinario Senior</h3>
+          <p class="text-sm text-slate-600 mt-1.5">Especialistas en ergonomía, higiene ocupacional, ingeniería de seguridad, medicina laboral y marco legal LOPCYMAT.</p>
+        </div>
+        <div class="p-5 rounded-xl border border-techsilver bg-white hover:border-tealcorp transition-colors">
+          <i data-lucide="laptop" class="w-7 h-7 text-tealcorp mb-3"></i>
+          <h3 class="font-bold text-tealcorp text-base">Tecnología Propia In-House</h3>
+          <p class="text-sm text-slate-600 mt-1.5">Software ERGOEXPRESS y suite digital Ecosistema SST 360° Pro para reportes auditables listos para entes rectores y casas matrices.</p>
+        </div>
+        <div class="p-5 rounded-xl border border-techsilver bg-white hover:border-tealcorp transition-colors">
+          <i data-lucide="gauge" class="w-7 h-7 text-tealcorp mb-3"></i>
+          <h3 class="font-bold text-tealcorp text-base">Instrumental Calibrado y Certificado</h3>
+          <p class="text-sm text-slate-600 mt-1.5">Equipos de medición propios con certificados de calibración vigentes emitidos por laboratorios de ensayo acreditados.</p>
+        </div>
+      </div>
+
+      <!-- Comparison Table: Local vs Incoming Investors -->
+      <div class="mt-12 overflow-hidden rounded-2xl border border-techsilver shadow-sm">
+        <div class="bg-tealcorp px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+          <h3 class="brand-heading text-base sm:text-lg">SOLUCIONES A LA MEDIDA: OPERACIÓN ACTUAL Y NUEVAS INVERSIONES</h3>
+          <span class="text-xs text-techsilver">Despliegue Nacional desde Carabobo–Aragua</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-tealcorp-mist text-tealcorp border-b border-techsilver">
+                <th class="py-3.5 px-5 font-bold uppercase text-xs w-44">Dimensión</th>
+                <th class="py-3.5 px-5 font-bold uppercase text-xs">Empresas Operando en Venezuela</th>
+                <th class="py-3.5 px-5 font-bold uppercase text-xs">Inversionistas y Contratistas Entrantes</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-techsilver/70">
+              <tr class="bg-white">
+                <td class="py-3.5 px-5 font-bold text-tealcorp">Objetivo Principal</td>
+                <td class="py-3.5 px-5 text-slate-700">Mantener continuidad operativa sin multas, paradas ni sanciones ante inspecciones.</td>
+                <td class="py-3.5 px-5 text-slate-700">Arranque rápido y seguro (<em>Soft-Landing SST</em>) cumpliendo estándares de casa matriz desde el Día 1.</td>
+              </tr>
+              <tr class="bg-tealcorp-mist/40">
+                <td class="py-3.5 px-5 font-bold text-tealcorp">Marco Normativo</td>
+                <td class="py-3.5 px-5 text-slate-700">Actualización integral bajo LOPCYMAT, RCHST, NT-04-2023 y normas COVENIN (SENCAMER).</td>
+                <td class="py-3.5 px-5 text-slate-700">Puente técnico entre <strong>ISO 45001:2018 / NIOSH / ACGIH / OSHA</strong> y la legislación venezolana.</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="py-3.5 px-5 font-bold text-tealcorp">Entregables Clave</td>
+                <td class="py-3.5 px-5 text-slate-700">Estudios periódicos de higiene y ergonomía, actualización de PSST, CSSL y vigilancia médica.</td>
+                <td class="py-3.5 px-5 text-slate-700">Conformación de CSSL/SSST, mapas de riesgos, permisología de alto riesgo y auditorías de arranque.</td>
+              </tr>
+              <tr class="bg-tealcorp-mist/40">
+                <td class="py-3.5 px-5 font-bold text-tealcorp">Trazabilidad</td>
+                <td class="py-3.5 px-5 text-slate-700">Reportes digitales sin interrumpir líneas de producción ni turnos operativos.</td>
+                <td class="py-3.5 px-5 text-slate-700">Evidencia técnica auditable en formatos digitales para auditorías corporativas internacionales.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL SPECIALTIES (INTERACTIVE TABS) -->
+  <section id="especialidades" class="py-16 sm:py-20 bg-tealcorp-mist border-y border-techsilver no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-tealcorp">02 · Portafolio Técnico Certificado</span>
+          <h2 class="brand-heading text-2xl sm:text-4xl text-tealcorp mt-1" data-i18n="spec_title">
+            ESPECIALIDADES EN ERGONOMÍA, HIGIENE Y SST
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button type="button" data-spec-tab="higiene" class="spec-tab-btn tab-active px-4 py-2 rounded-lg border text-sm font-bold transition-colors">Higiene Ocupacional</button>
+          <button type="button" data-spec-tab="ergonomia" class="spec-tab-btn tab-inactive px-4 py-2 rounded-lg border text-sm font-bold transition-colors">Ergonomía</button>
+          <button type="button" data-spec-tab="legal" class="spec-tab-btn tab-inactive px-4 py-2 rounded-lg border text-sm font-bold transition-colors">Legal & Riesgos</button>
+          <button type="button" data-spec-tab="tech" class="spec-tab-btn tab-inactive px-4 py-2 rounded-lg border text-sm font-bold transition-colors">SST 360° Pro & EPP</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: HIGIENE OCUPACIONAL -->
+      <div id="spec-panel-higiene" class="spec-panel mt-8 grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-techsilver overflow-hidden shadow-sm">
+          <div class="p-5 border-b border-techsilver">
+            <h3 class="font-bold text-tealcorp text-lg">Higiene Ocupacional y Mediciones Ambientales (Estrategia GES)</h3>
+            <p class="text-sm text-slate-600 mt-1">Ejecutamos muestreos ambientales y ocupacionales bajo Grupos de Exposición Similar (GES), contrastando resultados frente a límites permisibles COVENIN (SENCAMER) y criterios ACGIH/NIOSH.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-tealcorp text-white">
+                  <th class="py-3 px-4 font-bold text-xs uppercase">Factor Evaluado</th>
+                  <th class="py-3 px-4 font-bold text-xs uppercase">Normativa</th>
+                  <th class="py-3 px-4 font-bold text-xs uppercase">Parámetros Medidos</th>
+                  <th class="py-3 px-4 font-bold text-xs uppercase">Instrumental Certificado</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-techsilver/70 text-slate-700">
+                <tr>
+                  <td class="py-3 px-4 font-bold text-tealcorp">Ruido Ocupacional</td>
+                  <td class="py-3 px-4">COVENIN 1565-95 / NIOSH</td>
+                  <td class="py-3 px-4">Leq, dosis, tiempo máx. de exposición y bandas de octava.</td>
+                  <td class="py-3 px-4">Sonómetro Tipo I Larson Davis 831, Dosímetro 706RC y Calibrador CAL 150.</td>
+                </tr>
+                <tr class="bg-tealcorp-mist/40">
+                  <td class="py-3 px-4 font-bold text-tealcorp">Estrés Térmico</td>
+                  <td class="py-3 px-4">COVENIN 2254 (Calor/Frío)</td>
+                  <td class="py-3 px-4">Índice TGBH en ventana crítica (10:30 am – 03:00 pm) y carga metabólica.</td>
+                  <td class="py-3 px-4">Monitores de Estrés Térmico certificados.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-tealcorp">Ventilación y Confort</td>
+                  <td class="py-3 px-4">COVENIN 2250-2000</td>
+                  <td class="py-3 px-4">Velocidad del aire, renovaciones y humedad relativa.</td>
+                  <td class="py-3 px-4">Termoanemómetros digitales certificados.</td>
+                </tr>
+                <tr class="bg-tealcorp-mist/40">
+                  <td class="py-3 px-4 font-bold text-tealcorp">Iluminación</td>
+                  <td class="py-3 px-4">COVENIN 2249</td>
+                  <td class="py-3 px-4">Iluminancia promedio (lux), uniformidad y confort visual.</td>
+                  <td class="py-3 px-4">Luxómetro Digital calibrado.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-tealcorp">Material Particulado</td>
+                  <td class="py-3 px-4">COVENIN 2252 / 2253 / ACGIH</td>
+                  <td class="py-3 px-4">Polvo total y fracción respirable en aire laboral.</td>
+                  <td class="py-3 px-4">Bombas Gravimétricas de muestreo personal.</td>
+                </tr>
+                <tr class="bg-tealcorp-mist/40">
+                  <td class="py-3 px-4 font-bold text-tealcorp">Gases y Espacios Confinados</td>
+                  <td class="py-3 px-4">COVENIN 2253 / OSHA</td>
+                  <td class="py-3 px-4">CO, H₂S, deficiencia de O₂ y mezclas explosivas (LEL).</td>
+                  <td class="py-3 px-4">Detector multigás Gas Alert Microclip.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bg-white rounded-2xl border border-techsilver overflow-hidden shadow-sm">
+            <img src="assets/hygiene-fieldwork.jpg" alt="Medición de higiene ocupacional con sonómetro calibrado" class="w-full h-56 object-cover" />
+            <div class="p-5">
+              <div class="text-xs font-bold uppercase text-tealcorp tracking-wider">Campo sin paradas</div>
+              <p class="text-sm text-slate-600 mt-1">Levantamiento técnico en planta con sonometría, dosimetría y monitoreo ambiental sin interrumpir procesos productivos.</p>
+              <button type="button" data-quick-add="30adfd4f-9ada-4b23-87b7-85ee58c9bbbb" class="quick-add-btn mt-4 w-full py-2.5 px-4 rounded-lg bg-tealcorp hover:bg-tealcorp-dark text-white text-xs font-bold uppercase tracking-wide transition-colors">
+                + Solicitar Estudio de Ruido
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ERGONOMIA -->
+      <div id="spec-panel-ergonomia" class="spec-panel hidden mt-8 grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-techsilver p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-lg bg-tealcorp text-white flex items-center justify-center mb-4">
+            <i data-lucide="activity" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-tealcorp text-lg">Metodologías Validadas</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Cuantificamos movimientos repetitivos, manipulación manual de cargas y posturas forzadas mediante <strong>COVENIN 2273, ISO 11228 (1, 2 y 3), Ecuación NIOSH, REBA, RULA, OCRA y OWAS</strong>.
+          </p>
+          <button type="button" data-quick-add="6922857b-db19-4021-9f37-27ebc70d72dd" class="quick-add-btn mt-5 w-full py-2 rounded-lg border border-tealcorp text-tealcorp hover:bg-tealcorp hover:text-white text-xs font-bold uppercase transition-colors">
+            + Solicitar Evaluación Ergonómica
+          </button>
+        </div>
+        <div class="bg-white rounded-2xl border border-techsilver p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-lg bg-tealcorp text-white flex items-center justify-center mb-4">
+            <i data-lucide="video" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-tealcorp text-lg">Levantamiento No Intrusivo</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Análisis de video y fotografía de tareas, antropometría, pesaje de cargas y entrevistas en puesto de trabajo sin detener líneas de producción ni turnos operativos.
+          </p>
+          <button type="button" data-quick-add="e3cb4831-bcb3-4723-b3ad-db0d91bcbf21" class="quick-add-btn mt-5 w-full py-2 rounded-lg border border-tealcorp text-tealcorp hover:bg-tealcorp hover:text-white text-xs font-bold uppercase transition-colors">
+            + Evaluación Integral Ergo + Higiene
+          </button>
+        </div>
+        <div class="bg-white rounded-2xl border border-techsilver p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-lg bg-tealcorp text-white flex items-center justify-center mb-4">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-tealcorp text-lg">Software ERGOEXPRESS</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Procesamiento digital propio con 36 metodologías científicas para entrega ágil de matrices de riesgo biomecánico y planes de adecuación ergonómica.
+          </p>
+          <button type="button" data-quick-add="3adf98bc-0fd0-4bd0-b260-c3750bb06188" class="quick-add-btn mt-5 w-full py-2 rounded-lg border border-tealcorp text-tealcorp hover:bg-tealcorp hover:text-white text-xs font-bold uppercase transition-colors">
+            + Solicitar Licencia Software
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 3: LEGAL & RIESGOS -->
+      <div id="spec-panel-legal" class="spec-panel hidden mt-8 grid sm:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-techsilver p-6 shadow-sm">
+          <h3 class="font-bold text-tealcorp text-lg">Asesoría Legal y Auditorías INPSASEL</h3>
+          <p class="text-sm text-slate-600 mt-2">Conformación y registro de Comités de Seguridad y Salud Laboral (CSSL), estructuración de SSST (NT-03-2016), diseño de PSST (NT-01-2008 / NT-04-2023) y auditorías internas de cumplimiento.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button type="button" data-quick-add="907ba9a9-e5b0-477f-ac3a-be08d73adf96" class="quick-add-btn px-3 py-1.5 rounded-lg bg-tealcorp-mist text-tealcorp hover:bg-tealcorp hover:text-white text-xs font-bold transition-colors">+ Propuesta PSST</button>
+            <button type="button" data-quick-add="936b237f-d7fe-4e93-aa66-0cdf3caa1fe9" class="quick-add-btn px-3 py-1.5 rounded-lg bg-tealcorp-mist text-tealcorp hover:bg-tealcorp hover:text-white text-xs font-bold transition-colors">+ Registro CSSL</button>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-techsilver p-6 shadow-sm">
+          <h3 class="font-bold text-tealcorp text-lg">Mapas de Riesgos y Sistemas de Gestión</h3>
+          <p class="text-sm text-slate-600 mt-2">Identificación de procesos peligrosos, señalización bajo COVENIN 187, elaboración de Mapas de Riesgos e implementación de sistemas integrados COVENIN 4004:2000 e ISO 45001:2018.</p>
+          <div class="mt-4">
+            <button type="button" data-quick-add="8778cb05-56fa-420e-9e1b-d8749ffbb396" class="quick-add-btn px-3 py-1.5 rounded-lg bg-tealcorp-mist text-tealcorp hover:bg-tealcorp hover:text-white text-xs font-bold transition-colors">+ Auditoría SSST</button>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-techsilver p-6 shadow-sm">
+          <h3 class="font-bold text-tealcorp text-lg">Permisología e Investigación de Incidentes</h3>
+          <p class="text-sm text-slate-600 mt-2">Sistemas de permisos para trabajos de alto riesgo (alturas, espacios confinados, en caliente, eléctrico), así como investigación y declaración formal de accidentes y enfermedades ocupacionales (NT-02-2008).</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-techsilver p-6 shadow-sm">
+          <h3 class="font-bold text-tealcorp text-lg">Salud, Formación y Riesgo Psicosocial</h3>
+          <p class="text-sm text-slate-600 mt-2">Evaluaciones médicas preventivas (audiometría y espirometría in-company), capacitación técnica, brigadas de emergencia (COVENIN 2226), clima laboral y riesgo psicosocial.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button type="button" data-quick-add="10e193d4-178a-4c97-9e03-5e7c24f4621a" class="quick-add-btn px-3 py-1.5 rounded-lg bg-tealcorp-mist text-tealcorp hover:bg-tealcorp hover:text-white text-xs font-bold transition-colors">+ Audiometría In-Company</button>
+            <button type="button" data-quick-add="b0c6efdf-678e-44f6-bfe5-aa24d4572b09" class="quick-add-btn px-3 py-1.5 rounded-lg bg-tealcorp-mist text-tealcorp hover:bg-tealcorp hover:text-white text-xs font-bold transition-colors">+ Espirometría In-Company</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: TECH & EPP -->
+      <div id="spec-panel-tech" class="spec-panel hidden mt-8 grid md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-techsilver p-6 shadow-sm border-t-4 border-t-tealcorp">
+          <h3 class="font-bold text-tealcorp text-lg">Ecosistema Digital SST 360° Pro</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Suite de Aplicaciones Web Progresivas (PWA) desarrolladas in-house para automatizar inspecciones de seguridad en campo, vigilancia epidemiológica, control de entregas de EPP e indicadores de gestión en tiempo real, engranadas con ERGOEXPRESS CRM.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl border border-techsilver p-6 shadow-sm border-t-4 border-t-tealcorp">
+          <h3 class="font-bold text-tealcorp text-lg">Suministros EPP y Asesoría en Adquisición</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Provisión de uniformes industriales, calzado de seguridad, protección auditiva, respiratoria y colectiva (COVENIN 2237) seleccionados estrictamente según los riesgos reales medidos en campo, evitando compras inadecuadas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHODOLOGY & SECTORS -->
+  <section id="metodologia" class="py-16 bg-white no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <!-- 3-Phase Methodology -->
+        <div class="lg:col-span-6 space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-tealcorp">03 · Metodología Estandarizada</span>
+            <h2 class="brand-heading text-2xl sm:text-3xl text-tealcorp mt-1">EJECUCIÓN EN 3 FASES AUDITABLES</h2>
+          </div>
+          <div class="space-y-4">
+            <div class="flex gap-4 p-4 rounded-xl bg-tealcorp-mist border border-techsilver">
+              <div class="w-9 h-9 rounded-full bg-tealcorp text-white font-extrabold flex items-center justify-center shrink-0">1</div>
+              <div>
+                <h3 class="font-bold text-tealcorp">Reunión Previa y Planificación Técnica</h3>
+                <p class="text-sm text-slate-600 mt-0.5">Alineación con gerencia, CSSL y responsables; definición de puestos, GES y cronograma sin afectar producción.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 p-4 rounded-xl bg-tealcorp-mist border border-techsilver">
+              <div class="w-9 h-9 rounded-full bg-tealcorp text-white font-extrabold flex items-center justify-center shrink-0">2</div>
+              <div>
+                <h3 class="font-bold text-tealcorp">Levantamiento de Datos en Campo</h3>
+                <p class="text-sm text-slate-600 mt-0.5">Mediciones e inspecciones con instrumental certificado y calibrado, capturando evidencia técnica verificable.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 p-4 rounded-xl bg-tealcorp-mist border border-techsilver">
+              <div class="w-9 h-9 rounded-full bg-tealcorp text-white font-extrabold flex items-center justify-center shrink-0">3</div>
+              <div>
+                <h3 class="font-bold text-tealcorp">Análisis Normativo y Reporte Digital</h3>
+                <p class="text-sm text-slate-600 mt-0.5">Contraste frente al marco legal venezolano e internacional con entrega en PDF en 15 días hábiles y plan de acción.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sectors + 72h Banner -->
+        <div class="lg:col-span-6 space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-tealcorp">04 · Sectores Atendidos</span>
+            <h2 class="brand-heading text-2xl sm:text-3xl text-tealcorp mt-1">COBERTURA INDUSTRIAL NACIONAL</h2>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl border border-techsilver bg-white">
+              <i data-lucide="package-check" class="w-6 h-6 text-tealcorp mb-2"></i>
+              <h3 class="font-bold text-tealcorp text-sm">Manufactura y Alimentos</h3>
+              <p class="text-xs text-slate-600 mt-1">Plantas procesadoras, agroindustria, empaque, farmacéutica y líneas continuas.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-techsilver bg-white">
+              <i data-lucide="flame" class="w-6 h-6 text-tealcorp mb-2"></i>
+              <h3 class="font-bold text-tealcorp text-sm">Energía, Petróleo y Gas</h3>
+              <p class="text-xs text-slate-600 mt-1">Operadoras, contratistas EPC, ingeniería, mantenimiento mayor y paradas de planta.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-techsilver bg-white">
+              <i data-lucide="truck" class="w-6 h-6 text-tealcorp mb-2"></i>
+              <h3 class="font-bold text-tealcorp text-sm">Construcción y Logística</h3>
+              <p class="text-xs text-slate-600 mt-1">Infraestructura, almacenes, centros de distribución, flotas y telecomunicaciones.</p>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl bg-tealcorp text-white border border-tealcorp-dark shadow-md">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-techsilver">
+              <i data-lucide="clock" class="w-4 h-4 text-amber-300"></i>
+              <span>Ruta de Inicio Rápido para Nuevos Proyectos</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-white/95">
+              En <strong>72 horas</strong> realizamos el diagnóstico inicial de brechas SST, definimos el plan de cumplimiento LOPCYMAT–INPSASEL y habilitamos la permisología y evaluaciones base para iniciar operaciones sin contratiempos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN INTERACTIVE MODULE: SERVICE & STUDY REQUEST PORTAL (NO PUBLIC PRICES) -->
+  <section id="cotizador" class="py-16 sm:py-20 bg-tealcorp-mist border-t border-techsilver no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-tealcorp">05 · Portal de Solicitud de Estudios y Servicios</span>
+          <h2 class="brand-heading text-2xl sm:text-4xl text-tealcorp mt-1" data-i18n="quote_title">
+            SOLICITUD DE ESTUDIOS Y SERVICIOS TÉCNICOS
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-3xl">
+            Seleccione los estudios o servicios que requiere su organización, indique las cantidades estimadas y la ubicación exacta del centro de trabajo. Nuestro equipo técnico-comercial recibirá su solicitud de inmediato para emitir su cotización formal ajustada al alcance y la logística de su localidad.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 bg-white px-4 py-3 rounded-xl border border-techsilver shadow-sm shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-tealcorp-mist text-tealcorp flex items-center justify-center shrink-0">
+            <i data-lucide="map-pinned" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs">
+            <div class="font-bold text-tealcorp uppercase">Cotización Formal a la Medida</div>
+            <div class="text-slate-600">Valoración técnica y logística según ubicación en Venezuela</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- LEFT COLUMN: SERVICE CATALOG (7 cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-techsilver p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row gap-3 mb-4">
+              <div class="relative flex-1">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="catalog-search" type="text" placeholder="Buscar estudio o servicio (ej. ruido, ergonomía, iluminación, PSST, CSSL...)" class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-techsilver text-sm focus:outline-none focus:border-tealcorp" />
+              </div>
+              <button id="btn-toggle-custom-item" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-tealcorp text-tealcorp hover:bg-tealcorp hover:text-white text-xs font-bold uppercase tracking-wide transition-colors shrink-0">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>Solicitud Especial</span>
+              </button>
+            </div>
+
+            <!-- Category Pills -->
+            <div id="catalog-categories" class="flex flex-wrap gap-2 mb-4">
+              <button type="button" data-cat="Todos" class="cat-btn cat-active px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors">Todos (20)</button>
+              <button type="button" data-cat="Ergonomía" class="cat-btn cat-inactive px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors">Ergonomía</button>
+              <button type="button" data-cat="Higiene Ocupacional" class="cat-btn cat-inactive px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors">Higiene Ocupacional</button>
+              <button type="button" data-cat="Legal e INPSASEL" class="cat-btn cat-inactive px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors">Legal e INPSASEL</button>
+              <button type="button" data-cat="Salud y Software" class="cat-btn cat-inactive px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors">Salud y Software</button>
+            </div>
+
+            <!-- Custom Item Inline Form (Hidden by default) -->
+            <div id="custom-item-box" class="hidden mb-4 p-4 rounded-xl bg-tealcorp-mist border border-tealcorp/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase text-tealcorp">Agregar Requerimiento Técnico Personalizado</span>
+                <button id="btn-close-custom-item" type="button" class="text-slate-500 hover:text-tealcorp text-xs font-bold">Cerrar</button>
+              </div>
+              <div class="grid sm:grid-cols-12 gap-2.5">
+                <input id="custom-item-name" type="text" placeholder="Descripción del estudio o servicio requerido" class="sm:col-span-7 px-3 py-2 rounded-lg border border-techsilver bg-white text-sm" />
+                <input id="custom-item-qty" type="number" min="1" value="1" placeholder="Cant." class="sm:col-span-2 px-3 py-2 rounded-lg border border-techsilver bg-white text-sm" />
+                <button id="btn-add-custom-item" type="button" class="sm:col-span-3 px-3 py-2 rounded-lg bg-tealcorp hover:bg-tealcorp-dark text-white text-xs font-bold uppercase">Añadir</button>
+              </div>
+              <p class="text-[11px] text-slate-600">Especifique cualquier estudio, medición, capacitación o asesoría especial para incluirlo en su solicitud.</p>
+            </div>
+
+            <!-- Catalog List (NO PUBLIC PRICES) -->
+            <div id="catalog-list" class="space-y-2.5 max-h-[560px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: SELECTED STUDIES + CLIENT FORM (5 cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Selected Services Summary -->
+          <div class="bg-white rounded-2xl border border-techsilver p-5 shadow-sm">
+            <div class="flex items-center justify-between pb-3 border-b border-techsilver">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clipboard-list" class="w-5 h-5 text-tealcorp"></i>
+                <h3 class="brand-heading text-tealcorp text-base">ESTUDIOS SELECCIONADOS</h3>
+              </div>
+              <button id="btn-clear-cart" type="button" class="text-xs font-semibold text-rose-600 hover:underline">Limpiar</button>
+            </div>
+
+            <div id="cart-items-container" class="py-3 space-y-2.5 max-h-60 overflow-y-auto"></div>
+
+            <!-- Scope Summary Box (NO PRICES) -->
+            <div class="pt-3 border-t border-techsilver space-y-2 text-xs">
+              <div class="flex justify-between text-slate-700">
+                <span>Estudios / servicios distintos:</span>
+                <span id="summary-items-count" class="font-bold text-tealcorp">0</span>
+              </div>
+              <div class="flex justify-between text-slate-700">
+                <span>Cantidad total (puestos / puntos / unidades):</span>
+                <span id="summary-units-count" class="font-bold text-tealcorp">0</span>
+              </div>
+              <div class="bg-tealcorp-mist px-3 py-2.5 rounded-lg text-[11px] text-slate-600 leading-relaxed">
+                <strong class="text-tealcorp">Cotización formal personalizada:</strong> Al recibir su solicitud, nuestro equipo calculará los costos técnicos y operativos (traslado y logística según su ciudad/estado) para enviarle la cotización oficial.
+              </div>
+            </div>
+          </div>
+
+          <!-- Client Data Form -->
+          <form id="quote-request-form" class="bg-white rounded-2xl border border-techsilver p-5 shadow-sm space-y-3.5" novalidate>
+            <div class="flex items-center justify-between pb-2 border-b border-techsilver">
+              <h3 class="brand-heading text-tealcorp text-base">DATOS DEL CLIENTE Y UBICACIÓN</h3>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-tealcorp-mist text-tealcorp">Atención B2B</span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label for="f-razon" class="block text-xs font-bold text-slate-700 mb-1">Razón Social *</label>
+                <input id="f-razon" type="text" required placeholder="Ej. Industrias del Centro, C.A." class="w-full px-3 py-2 rounded-lg border border-techsilver text-sm focus:outline-none focus:border-tealcorp" />
+              </div>
+              <div>
+                <label for="f-rif" class="block text-xs font-bold text-slate-700 mb-1">RIF *</label>
+                <input id="f-rif" type="text" required placeholder="Ej. J-30123456-7" class="w-full px-3 py-2 rounded-lg border border-techsilver text-sm uppercase focus:outline-none focus:border-tealcorp" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label for="f-contacto" class="block text-xs font-bold text-slate-700 mb-1">Persona de Contacto *</label>
+                <input id="f-contacto" type="text" required placeholder="Nombre y cargo" class="w-full px-3 py-2 rounded-lg border border-techsilver text-sm focus:outline-none focus:border-tealcorp" />
+              </div>
+              <div>
+                <label for="f-telefono" class="block text-xs font-bold text-slate-700 mb-1">Teléfono / WhatsApp *</label>
+                <input id="f-telefono" type="tel" required placeholder="+58 414-0000000" class="w-full px-3 py-2 rounded-lg border border-techsilver text-sm focus:outline-none focus:border-tealcorp" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label for="f-email" class="block text-xs font-bold text-slate-700 mb-1">Correo Corporativo *</label>
+                <input id="f-email" type="email" required placeholder="seguridad@empresa.com" class="w-full px-3 py-2 rounded-lg border border-techsilver text-sm focus:outline-none focus:border-tealcorp" />
+              </div>
+              <div>
+                <label for="f-estado" class="block text-xs font-bold text-slate-700 mb-1">Estado donde se ejecutará *</label>
+                <select id="f-estado" required class="w-full px-3 py-2 rounded-lg border border-techsilver text-sm bg-white focus:outline-none focus:border-tealcorp">
+                  <option value="Carabobo">Carabobo (Valencia / San Joaquín / Guacara)</option>
+                  <option value="Aragua">Aragua</option>
+                  <option value="Distrito Capital">Distrito Capital</option>
+                  <option value="Miranda">Miranda</option>
+                  <option value="Anzoátegui">Anzoátegui (Barcelona / Puerto La Cruz / Lechería)</option>
+                  <option value="Monagas">Monagas (Maturín)</option>
+                  <option value="Nueva Esparta">Nueva Esparta (Margarita)</option>
+                  <option value="Zulia">Zulia (Maracaibo / COL)</option>
+                  <option value="Bolívar">Bolívar (Puerto Ordaz / Ciudad Bolívar)</option>
+                  <option value="Lara">Lara (Barquisimeto)</option>
+                  <option value="Falcón">Falcón</option>
+                  <option value="Sucre">Sucre</option>
+                  <option value="Portuguesa">Portuguesa</option>
+                  <option value="Guárico">Guárico</option>
+                  <option value="Táchira">Táchira</option>
+                  <option value="Yaracuy">Yaracuy</option>
+                  <option value="Cojedes">Cojedes</option>
+                  <option value="Otro Estado / Exterior">Otro Estado / Inversionista Exterior</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="f-direccion" class="block text-xs font-bold text-slate-700 mb-1">Ciudad, Zona Industrial y Dirección del Centro de Trabajo *</label>
+              <input id="f-direccion" type="text" required placeholder="Ej. Zona Industrial Valencia / Maturín / Puerto La Cruz, Planta Principal" class="w-full px-3 py-2 rounded-lg border border-techsilver text-sm focus:outline-none focus:border-tealcorp" />
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label for="f-tipo-solicitud" class="block text-xs font-bold text-slate-700 mb-1">Tipo de Requerimiento</label>
+                <select id="f-tipo-solicitud" class="w-full px-3 py-2 rounded-lg border border-techsilver text-sm bg-white focus:outline-none focus:border-tealcorp">
+                  <option value="Solicitud de Cotización">Solicitud de Cotización Formal</option>
+                  <option value="Diagnóstico 72h">Diagnóstico Rápido 72h</option>
+                  <option value="Soft-Landing Inversionista">Soft-Landing SST (Inversionista)</option>
+                  <option value="Licitación / Contrato Marco">Licitación / Contrato Marco</option>
+                </select>
+              </div>
+              <div>
+                <label for="f-trabajadores" class="block text-xs font-bold text-slate-700 mb-1">N° Trabajadores / Turnos</label>
+                <input id="f-trabajadores" type="text" placeholder="Ej. 85 trab. / 2 turnos" class="w-full px-3 py-2 rounded-lg border border-techsilver text-sm focus:outline-none focus:border-tealcorp" />
+              </div>
+            </div>
+
+            <div>
+              <label for="f-notas" class="block text-xs font-bold text-slate-700 mb-1">Detalles Técnicos o Fecha Tentativa</label>
+              <textarea id="f-notas" rows="2" placeholder="Indique si requiere visita técnica previa, horarios de planta o requerimientos corporativos..." class="w-full px-3 py-2 rounded-lg border border-techsilver text-sm focus:outline-none focus:border-tealcorp"></textarea>
+            </div>
+
+            <div id="form-error-msg" class="hidden p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
+
+            <button id="btn-submit-quote" type="submit" class="w-full py-3.5 px-5 rounded-xl bg-tealcorp hover:bg-tealcorp-dark text-white font-extrabold uppercase tracking-wide text-sm shadow-md flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Enviar Solicitud de Estudios</span>
+            </button>
+
+            <div class="flex items-center justify-center text-[11px] text-slate-500 pt-1 text-center">
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-tealcorp"></i>
+                <span>Su solicitud se registra automáticamente y notifica de inmediato a nuestro equipo para emitir su cotización formal.</span>
+              </span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORPORATE CONTACT & FOOTER -->
+  <footer id="contacto" class="bg-tealcorp-darker text-white pt-14 pb-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <img src="assets/logo.png" alt="Logo ERGOEXPRESS, C.A." class="w-16 h-16 object-contain" />
+            <div>
+              <div class="brand-heading text-xl text-white">ERGOEXPRESS, C.A.</div>
+              <div class="text-xs text-techsilver font-semibold">RIF: J-50251246-2</div>
+            </div>
+          </div>
+          <p class="text-sm text-techsilver leading-relaxed max-w-md">
+            Soluciones globales en seguridad industrial, salud ocupacional, ergonomía e higiene ocupacional. Espacios de trabajo saludables, auditables y seguros en Venezuela y el mercado global.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="https://wa.me/584244736489" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-tealcorp hover:bg-white hover:text-tealcorp text-white text-xs font-bold transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>WhatsApp Corporativo</span>
+            </a>
+            <a href="#cotizador" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-techsilver/40 hover:bg-white/10 text-white text-xs font-bold transition-colors">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              <span>Solicitar Servicio</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5 text-sm">
+          <h3 class="brand-heading text-sm text-techsilver mb-3">INFORMACIÓN LEGAL Y CONTACTO</h3>
+          <p class="flex items-start gap-2.5 text-techsilver-light">
+            <i data-lucide="map-pin" class="w-4 h-4 text-techsilver shrink-0 mt-0.5"></i>
+            <span>Calle 2, Manzana F, Casa Nro. 12386, Sector Brisas del Lago, San Joaquín, Edo. Carabobo, Venezuela. ZP 2018.</span>
+          </p>
+          <p class="flex items-center gap-2.5 text-techsilver-light">
+            <i data-lucide="phone" class="w-4 h-4 text-techsilver shrink-0"></i>
+            <span>+58 424-4736489 / +58 412-4116804</span>
+          </p>
+          <p class="flex items-center gap-2.5 text-techsilver-light">
+            <i data-lucide="mail" class="w-4 h-4 text-techsilver shrink-0"></i>
+            <span>ergoexpressca@gmail.com / ergoexpress1@gmail.com</span>
+          </p>
+          <p class="flex items-center gap-2.5 text-techsilver-light">
+            <i data-lucide="at-sign" class="w-4 h-4 text-techsilver shrink-0"></i>
+            <span>@ergoexpress_ve (IG, FB, X, TikTok, Telegram)</span>
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5 text-sm">
+          <h3 class="brand-heading text-sm text-techsilver mb-3">ESTÁNDARES Y ENLACE</h3>
+          <ul class="space-y-1.5 text-xs text-techsilver-light">
+            <li>• LOPCYMAT &amp; RCHST</li>
+            <li>• Normas Técnicas INPSASEL (NT-01, NT-02, NT-03, NT-04-2023)</li>
+            <li>• Normas COVENIN (SENCAMER)</li>
+            <li>• ISO 45001:2018 · ISO 11228 · NIOSH · ACGIH</li>
+          </ul>
+          <button id="btn-open-crm-modal-footer" type="button" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:text-white transition-colors">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+            <span>Configuración de Recepción y Alertas (Admin)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-techsilver">
+        <div>© 2026 ERGOEXPRESS, C.A. · Todos los derechos reservados.</div>
+        <div>Identidad Visual: Deep Teal #006064 · Tech Silver #CFD8DC · Tipografía Barlow</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: OFFICIAL SERVICE REQUEST RECEIPT (PRINTABLE / NO PRICES) -->
+  <div id="modal-quote-doc" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden my-4">
+      <!-- Action Bar -->
+      <div class="bg-tealcorp-darker text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-2">
+          <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-300"></i>
+          <span class="font-bold text-sm">Solicitud de Servicio Registrada</span>
+          <span id="modal-crm-sync-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-white/15 text-techsilver font-semibold">Comprobante generado</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-print-quote" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-tealcorp hover:bg-techsilver-light text-xs font-bold">
+            <i data-lucide="file-down" class="w-4 h-4"></i>
+            <span>Descargar PDF</span>
+          </button>
+          <button id="btn-whatsapp-quote" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Enviar por WhatsApp</span>
+          </button>
+          <button id="btn-close-quote-modal" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-techsilver hover:text-white" aria-label="Cerrar">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Corporate Letterhead Area -->
+      <div id="quote-print-area" class="p-6 sm:p-10 bg-white text-slate-800 space-y-6">
+        <!-- Letterhead -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 border-b-2 border-tealcorp">
+          <div class="flex items-center gap-4">
+            <img src="assets/logo.png" alt="Logo ERGOEXPRESS" class="w-20 h-20 object-contain shrink-0" />
+            <div>
+              <div class="brand-heading text-tealcorp text-2xl">ERGOEXPRESS, C.A.</div>
+              <div class="text-xs font-bold text-slate-600 uppercase">RIF: J-50251246-2 · Soluciones Globales en Seguridad, Ergonomía, Higiene</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Calle 2, Manzana F, Casa Nro. 12386, Brisas del Lago, San Joaquín, Edo. Carabobo</div>
+              <div class="text-[11px] text-slate-500">+58 424-4736489 / +58 412-4116804 · ergoexpressca@gmail.com · @ergoexpress_ve</div>
+            </div>
+          </div>
+          <div class="sm:text-right bg-tealcorp-mist px-4 py-3 rounded-xl border border-techsilver shrink-0">
+            <div class="text-[11px] font-bold uppercase text-tealcorp tracking-wider">Comprobante de Solicitud</div>
+            <div id="doc-quote-number" class="brand-heading text-xl text-tealcorp">SOLICITUD SOL-2026-0001</div>
+            <div id="doc-quote-date" class="text-xs text-slate-600 mt-0.5">San Joaquín, 12/12/2026</div>
+            <div class="text-[11px] font-semibold text-amber-700 mt-0.5">Estado: En evaluación para cotización formal</div>
+          </div>
+        </div>
+
+        <!-- Client Info -->
+        <div class="grid sm:grid-cols-2 gap-4 bg-tealcorp-mist/50 p-4 rounded-xl border border-techsilver text-xs">
+          <div class="space-y-1">
+            <div class="text-[10px] font-bold uppercase text-tealcorp tracking-wider">Empresa Solicitante</div>
+            <div id="doc-client-name" class="text-sm font-extrabold text-slate-900"></div>
+            <div><span class="font-bold">RIF:</span> <span id="doc-client-rif"></span></div>
+            <div><span class="font-bold">Ubicación del Centro de Trabajo:</span> <span id="doc-client-dir"></span></div>
+          </div>
+          <div class="space-y-1">
+            <div class="text-[10px] font-bold uppercase text-tealcorp tracking-wider">Contacto y Requerimiento</div>
+            <div><span class="font-bold">Contacto:</span> <span id="doc-client-contact"></span></div>
+            <div><span class="font-bold">Teléfono / Correo:</span> <span id="doc-client-comm"></span></div>
+            <div><span class="font-bold">Modalidad:</span> <span id="doc-req-type"></span></div>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Hemos registrado su solicitud de estudios y servicios técnicos en seguridad, salud laboral, ergonomía e higiene ocupacional. Nuestro equipo técnico-comercial revisará el alcance solicitado y la ubicación geográfica de sus instalaciones para emitir su <strong>cotización formal oficial</strong> a la brevedad.
+        </p>
+
+        <!-- Items Table (NO PRICES) -->
+        <div class="overflow-x-auto rounded-xl border border-techsilver">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-tealcorp text-white">
+                <th class="py-2.5 px-3 font-bold uppercase text-xs">Estudio / Servicio Solicitado</th>
+                <th class="py-2.5 px-3 font-bold uppercase text-xs text-center w-32">Unidad</th>
+                <th class="py-2.5 px-3 font-bold uppercase text-xs text-center w-24">Cantidad</th>
+              </tr>
+            </thead>
+            <tbody id="doc-items-tbody" class="divide-y divide-techsilver/70"></tbody>
+          </table>
+        </div>
+
+        <!-- Next Steps & Notes -->
+        <div class="space-y-2 text-xs text-slate-600 bg-tealcorp-mist/40 p-4 rounded-xl border border-techsilver">
+          <div><strong class="text-tealcorp">PRÓXIMO PASO:</strong> Un especialista de ERGOEXPRESS, C.A. se comunicará con usted para confirmar detalles operativos y remitir la cotización formal emitida desde nuestro sistema de gestión.</div>
+          <div><strong class="text-tealcorp">CONSIDERACIÓN LOGÍSTICA:</strong> La propuesta económica formal incorporará los costos técnicos y operativos correspondientes a la ubicación geográfica indicada (traslado de equipos calibrados y logística de campo).</div>
+          <div id="doc-notes-wrap" class="hidden pt-1 border-t border-techsilver/70"><strong class="text-tealcorp">OBSERVACIONES DEL CLIENTE:</strong> <span id="doc-notes-text"></span></div>
+        </div>
+
+        <!-- Signature -->
+        <div class="pt-6 flex items-end justify-between border-t border-techsilver/60">
+          <div class="text-xs">
+            <div class="font-extrabold text-tealcorp text-sm">ERGOEXPRESS, C.A.</div>
+            <div class="text-slate-600 uppercase font-semibold tracking-wide">Dirección Técnico-Comercial · RIF: J-50251246-2</div>
+          </div>
+          <div class="text-[10px] text-slate-400 text-right">
+            Comprobante de Solicitud Web · Cotización formal sujeta a emisión oficial
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADMIN RECEPCION WEB -> CRM + ALERTAS MULTICANAL -->
+  <div id="modal-crm-config" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 no-print">
+    <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden my-6">
+      <div class="bg-tealcorp text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="bell-ring" class="w-5 h-5 text-techsilver"></i>
+          <div>
+            <h3 class="brand-heading text-base">RECEPCIÓN DE SOLICITUDES EN CRM Y ALERTAS AUTOMÁTICAS</h3>
+            <p class="text-xs text-techsilver">Enlace unidireccional: solo registra solicitudes de clientes y dispara alertas a Correo, WhatsApp y Telegram</p>
+          </div>
+        </div>
+        <button id="btn-close-crm-modal" type="button" class="p-1.5 rounded-lg hover:bg-white/10" aria-label="Cerrar">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 text-sm">
+        <div class="p-4 rounded-xl bg-tealcorp-mist border border-techsilver flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="font-bold text-tealcorp">Flujo Exclusivo para Solicitudes de Clientes</div>
+            <div class="text-xs text-slate-600">
+              1) Registra automáticamente en <code>Contactos</code> y <code>Cotizaciones</code> de <strong>ERGOEXPRESS CRM</strong>.<br />
+              2) Envía alertas instantáneas por <strong>Correo</strong> (<code>francisco.rojasp@gmail.com</code>), <strong>WhatsApp</strong> (<code>04244736489</code>) y <strong>Telegram</strong> (<code>04244736489</code>), más cualquier correo o teléfono adicional que configures en la hoja <code>Configuracion</code> del CRM.
+            </div>
+          </div>
+          <span id="crm-modal-status-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 self-start sm:self-center shrink-0">Sin Webhook Configurado</span>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label for="cfg-gas-url" class="block text-xs font-bold text-slate-700 uppercase mb-1">URL del Web App de Google Apps Script (ERGOEXPRESS CRM)</label>
+            <input id="cfg-gas-url" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3 py-2 rounded-lg border border-techsilver text-sm focus:outline-none focus:border-tealcorp" />
+          </div>
+          <div>
+            <label for="cfg-web-token" class="block text-xs font-bold text-slate-700 uppercase mb-1">Token de Recepción Web (WEB_INTAKE_TOKEN — solo inserción)</label>
+            <input id="cfg-web-token" type="text" placeholder="Ej. ERGO-WEB-2026-INTAKE-..." class="w-full px-3 py-2 rounded-lg border border-techsilver text-sm focus:outline-none focus:border-tealcorp" />
+            <p class="text-[11px] text-slate-500 mt-1">La web pública nunca tiene acceso de lectura ni administración al CRM; únicamente envía nuevas solicitudes con este token dedicado.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="btn-save-crm-config" type="button" class="px-4 py-2 rounded-lg bg-tealcorp hover:bg-tealcorp-dark text-white text-xs font-bold uppercase">Guardar Webhook</button>
+            <button id="btn-test-crm-alerts" type="button" class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold uppercase">Probar Conexión y Alertas</button>
+            <button id="btn-clear-crm-config" type="button" class="px-4 py-2 rounded-lg border border-techsilver text-slate-700 hover:bg-slate-50 text-xs font-bold uppercase">Desconectar</button>
+          </div>
+          <div id="crm-test-result" class="hidden p-3 rounded-lg text-xs font-medium border"></div>
+        </div>
+
+        <!-- Ready-to-paste Apps Script Patch with Multi-channel Alerts & CRM Configuracion Recipients -->
+        <div class="border-t border-techsilver pt-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div>
+              <h4 class="font-bold text-tealcorp text-xs uppercase tracking-wider">Código para pegar en Code_blindado.gs (Registro + Alertas Email / WhatsApp / Telegram)</h4>
+              <p class="text-xs text-slate-600">Ejecuta una sola vez <code>inicializarAlertasWebCRM('TU_TOKEN')</code> en Apps Script para crear las claves editables <code>web_alertas_emails</code>, <code>web_alertas_whatsapp</code> y <code>web_alertas_telegram</code> en la hoja <code>Configuracion</code>.</p>
+            </div>
+            <button id="btn-copy-gas-code" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-tealcorp-mist text-tealcorp hover:bg-tealcorp hover:text-white text-xs font-bold transition-colors shrink-0">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copiar Código</span>
+            </button>
+          </div>
+          <pre id="gas-snippet-code" class="bg-slate-900 text-slate-100 text-[11px] p-4 rounded-xl overflow-x-auto leading-relaxed max-h-72">// 1) En doPost(e) de Code_blindado.gs, ANTES de validar req.apiKey, añadir:
+if (req.action === 'WEB_SUBMIT_QUOTE' || req.action === 'WEB_TEST_ALERT') {
+  return handleWebSubmitQuote(req);
+}
+
+// 2) Ejecutar UNA VEZ desde Apps Script para configurar el token y crear
+//    las filas editables de destinatarios en la hoja "Configuracion" del CRM:
+function inicializarAlertasWebCRM(token) {
+  if (token) {
+    PropertiesService.getScriptProperties().setProperty('WEB_INTAKE_TOKEN', token);
+  }
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const cfgSheet = ss.getSheetByName('Configuracion');
+  if (!cfgSheet) return;
+  const rows = cfgSheet.getDataRange().getValues();
+  const existing = new Set(rows.map(r => String(r[0] || '').trim()));
+  const defaults = [
+    ['web_alertas_emails', 'francisco.rojasp@gmail.com'],
+    ['web_alertas_whatsapp', '04244736489'],
+    ['web_alertas_telegram', '04244736489']
+  ];
+  defaults.forEach(([k, v]) => {
+    if (!existing.has(k)) cfgSheet.appendRow([k, v]);
+  });
+}
+
+// Normaliza teléfonos venezolanos (04244736489 -> 584244736489)
+function normalizarTelefonoVE_(tel) {
+  let digits = String(tel || '').replace(/[^\d]/g, '');
+  if (digits.startsWith('0') && digits.length === 11) digits = '58' + digits.slice(1);
+  return digits;
+}
+
+// Parsea listas separadas por comas o punto y coma desde Configuracion
+function parseListaConfig_(valor, fallback) {
+  const raw = String(valor || '').trim() || fallback;
+  return raw.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean);
+}
+
+// 3) Receptor unidireccional: registra solicitud en CRM + envía alertas Email, WhatsApp y Telegram
+function handleWebSubmitQuote(req) {
+  const expected = PropertiesService.getScriptProperties().getProperty('WEB_INTAKE_TOKEN');
+  if (!expected || req.webToken !== expected) {
+    return ok({ success: false, error: 'Token web inválido' });
+  }
+  const cache = CacheService.getScriptCache();
+  const rateKey = 'web_rate_' + String(req.contacto?.email || 'anon').toLowerCase();
+  const hits = Number(cache.get(rateKey) || 0);
+  if (hits >= 5) return ok({ success: false, error: 'Límite de solicitudes excedido. Intente en 15 min.' });
+  cache.put(rateKey, String(hits + 1), 900);
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const c = req.contacto || {};
+    const q = req.cotizacion || {};
+    const contactId = Utilities.getUuid();
+    const quoteId = Utilities.getUuid();
+    const nowIso = new Date().toISOString();
+
+    // A) Leer configuración del CRM (destinatarios configurables + endpoints WA/Telegram)
+    const cfg = {};
+    const cfgSheet = ss.getSheetByName('Configuracion');
+    if (cfgSheet) {
+      const cfgRows = cfgSheet.getDataRange().getValues();
+      for (let i = 1; i < cfgRows.length; i++) {
+        cfg[String(cfgRows[i][0] || '').trim()] = cfgRows[i][1];
+      }
+    }
+
+    const isTest = req.action === 'WEB_TEST_ALERT';
+    if (!isTest) {
+      // B) Insertar prospecto en Contactos (Etapa Pipeline = Nuevo)
+      const shC = ss.getSheetByName('Contactos');
+      shC.appendRow([
+        contactId, c.razonSocial || '', c.rif || '', c.personaContacto || '',
+        c.telefonos || '', c.email || '', c.direccion || '', c.estado || 'Carabobo',
+        'prospecto_web', nowIso, c.notas || '', 'Nuevo', 'francisco.rojasp@gmail.com'
+      ]);
+
+      // C) Insertar solicitud en Cotizaciones (Estado = Solicitud Web, montos 0 para cotizar en CRM)
+      const shQ = ss.getSheetByName('Cotizaciones');
+      shQ.appendRow([
+        quoteId, q.numero || '', nowIso, contactId, Number(q.validezDias || 5),
+        'Solicitud Web', 0, 0,
+        JSON.stringify(q.detalleJSON || {}), nowIso, 'web@ergoexpress.com.ve', q.notas || ''
+      ]);
+    }
+
+    // D) Construir mensaje de alerta
+    const items = (q.detalleJSON && q.detalleJSON.items) ? q.detalleJSON.items : [];
+    const itemsTxt = items.map(it => `• ${it.qty}x ${it.desc} (${it.unit || 'unidad'})`).join('\n');
+    const resumenTexto =
+      `NUEVA SOLICITUD WEB — ERGOEXPRESS, C.A.\n` +
+      `Folio Solicitud: ${q.numero || 'SOL'}\n` +
+      `Tipo: ${req.tipoSolicitud || 'Solicitud de Servicio'}\n` +
+      `Empresa: ${c.razonSocial || ''} (RIF: ${c.rif || ''})\n` +
+      `Contacto: ${c.personaContacto || ''} | Tel: ${c.telefonos || ''} | Email: ${c.email || ''}\n` +
+      `Ubicación: ${c.estado || ''} ${c.direccion ? '- ' + c.direccion : ''}\n` +
+      `Estado: Pendiente por cotizar formalmente en CRM según ubicación\n\n` +
+      `Servicios solicitados:\n${itemsTxt || '• Diagnóstico / Consultoría'}` +
+      (q.notas ? `\n\nNotas: ${q.notas}` : '');
+
+    const alertas = { email: 0, whatsapp: 0, telegram: 0 };
+
+    // 1. Alerta por Correo Electrónico (default: francisco.rojasp@gmail.com + adicionales en Configuracion)
+    const emailList = parseListaConfig_(cfg['web_alertas_emails'], 'francisco.rojasp@gmail.com');
+    if (emailList.length > 0) {
+      try {
+        MailApp.sendEmail({
+          to: emailList.join(','),
+          subject: `[ERGOEXPRESS WEB] Nueva solicitud ${q.numero || ''} — ${c.razonSocial || 'Prospecto'}`,
+          body: resumenTexto
+        });
+        alertas.email = emailList.length;
+      } catch (e) { Logger.log('Error Email web: ' + e.message); }
+    }
+
+    // 2. Alerta por WhatsApp (default: 04244736489 + adicionales en Configuracion)
+    const waUrl = cfg['recordatorios_whatsapp_url'] || '';
+    const waToken = cfg['recordatorios_whatsapp_token'] || '';
+    const waList = parseListaConfig_(cfg['web_alertas_whatsapp'], '04244736489');
+    if (waUrl && typeof apiSendWhatsApp === 'function') {
+      waList.forEach(tel => {
+        try {
+          const clean = normalizarTelefonoVE_(tel);
+          if (clean) { apiSendWhatsApp(clean, resumenTexto, waUrl, waToken); alertas.whatsapp++; }
+        } catch (e) { Logger.log('Error WA web (' + tel + '): ' + e.message); }
+      });
+    }
+
+    // 3. Alerta por Telegram (default: 04244736489 + adicionales en Configuracion)
+    const tgUrl = cfg['recordatorios_telegram_url'] || '';
+    const tgToken = cfg['recordatorios_telegram_token'] || '';
+    const tgList = parseListaConfig_(cfg['web_alertas_telegram'], '04244736489');
+    if (tgUrl && typeof apiSendTelegram === 'function') {
+      tgList.forEach(dest => {
+        try {
+          const clean = normalizarTelefonoVE_(dest) || dest;
+          if (clean) { apiSendTelegram(clean, resumenTexto, tgUrl, tgToken); alertas.telegram++; }
+        } catch (e) { Logger.log('Error Telegram web (' + dest + '): ' + e.message); }
+      });
+    }
+
+    return ok({ success: true, contactId, quoteId, numero: q.numero, alertas });
+  } finally {
+    lock.releaseLock();
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: SESSION REQUEST HISTORY -->
+  <div id="modal-history" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 no-print">
+    <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden my-8">
+      <div class="bg-tealcorp text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="history" class="w-5 h-5 text-techsilver"></i>
+          <h3 class="brand-heading text-base">MIS SOLICITUDES ENVIADAS</h3>
+        </div>
+        <button id="btn-close-history" type="button" class="p-1.5 rounded-lg hover:bg-white/10" aria-label="Cerrar">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="history-list" class="p-6 space-y-3 max-h-[65vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. REAL ERGOEXPRESS CRM SERVICE CATALOG (Grounded from ERGOEXPRESS CRM)
+    // =========================================================================
+    const CRM_SERVICES = [
+      { id: 'e3cb4831-bcb3-4723-b3ad-db0d91bcbf21', name: 'Evaluación Ergonómica e Higiénica Ocupacional Integral (por puesto)', category: 'Ergonomía', unit: 'Puesto', norm: 'COVENIN 2273 / LOPCYMAT', desc: 'Evaluación combinada biomecánica, postural e higiénica por puesto de trabajo con informe auditable.' },
+      { id: '6922857b-db19-4021-9f37-27ebc70d72dd', name: 'Evaluación Ergonómica con Valoración Biomecánica (por puesto)', category: 'Ergonomía', unit: 'Puesto', norm: 'ISO 11228 / NIOSH / REBA / RULA', desc: 'Análisis de movimientos repetitivos, manejo manual de cargas y posturas forzadas procesado con Software ERGOEXPRESS.' },
+      { id: '44553793-9e8f-4ba7-9b14-97fc583b5faa', name: 'Evaluación Ergonómica de Puestos de Trabajo (Modalidad a Distancia)', category: 'Ergonomía', unit: 'Puesto', norm: 'COVENIN 2273 / OCRA / OWAS', desc: 'Levantamiento guiado mediante video/fotografía y procesamiento remoto para sedes a nivel nacional.' },
+      { id: '6f47bb7d-0b1f-49b3-b373-e3b1d080f3cc', name: 'Acompañamiento Mensual en Gestión Ergonómica (4 visitas/mes)', category: 'Ergonomía', unit: 'Mes', norm: 'NT-04-2023 / CSSL', desc: 'Seguimiento en planta a planes de acción ergonómicos y coaching al CSSL y SSST (4 visitas de hasta 8 horas).' },
+      { id: '30adfd4f-9ada-4b23-87b7-85ee58c9bbbb', name: 'Evaluación de Ruido Laboral (Sonometrías y Dosimetrías) por puesto', category: 'Higiene Ocupacional', unit: 'Puesto', norm: 'COVENIN 1565-95 / NIOSH', desc: 'Sonómetro Tipo I Larson Davis 831 y Dosímetro 706RC calibrados; Leq, dosis y bandas de octava.' },
+      { id: '2f277cb5-cd3c-4c52-8f86-83e54e7c742c', name: 'Dosimetría de Ruido Ocupacional por puesto de trabajo', category: 'Higiene Ocupacional', unit: 'Puesto', norm: 'COVENIN 1565-95', desc: 'Medición de exposición personal a ruido durante jornada laboral bajo estrategia GES.' },
+      { id: 'e580097a-8909-4752-90fd-ff3fe818ab50', name: 'Estudio de Ruido Perimetral Diurno', category: 'Higiene Ocupacional', unit: 'Estudio', norm: 'Decreto 2217 / COVENIN', desc: 'Evaluación acústica en linderos de planta frente a límites permisibles ambientales.' },
+      { id: 'c5347158-51f0-4c98-973e-527820938c3c', name: 'Evaluación Diurna de Iluminación por punto de muestreo', category: 'Higiene Ocupacional', unit: 'Punto', norm: 'COVENIN 2249', desc: 'Medición de iluminancia promedio (lux) y uniformidad visual con Luxómetro Digital calibrado.' },
+      { id: '4b9fc1fd-b4f3-4211-9160-3ad80380d7f0', name: 'Evaluación Diurna y Nocturna de Iluminación por punto', category: 'Higiene Ocupacional', unit: 'Punto', norm: 'COVENIN 2249', desc: 'Muestreo lumínico completo para plantas con turnos diurnos y nocturnos.' },
+      { id: '47a1b6f6-ffae-4b2a-b496-8a9710ff3723', name: 'Evaluación de Estrés Térmico (Calor y/o Frío) por puesto', category: 'Higiene Ocupacional', unit: 'Puesto', norm: 'COVENIN 2254', desc: 'Determinación de índice TGBH en ventana crítica y estimación de carga metabólica.' },
+      { id: '5b311cd2-cea4-4c21-93ed-36e06a040194', name: 'Evaluación de Ventilación y Estrés Térmico en Ambientes Laborales', category: 'Higiene Ocupacional', unit: 'Área/Puesto', norm: 'COVENIN 2250 / 2254', desc: 'Velocidad del aire, renovaciones, humedad relativa y confort térmico integral.' },
+      { id: 'fe88255d-f753-4ebc-9df9-cf5e5f4d42fa', name: 'Evaluación de Material Particulado (Polvo Total y Respirable)', category: 'Higiene Ocupacional', unit: 'Puesto', norm: 'COVENIN 2252 / 2253 / ACGIH', desc: 'Muestreo gravimétrico personal de polvo total suspendido y fracción respirable.' },
+      { id: 'b9a3b940-7aea-46f5-8a7b-a9c1f406a82c', name: 'Evaluación de Concentraciones de Gases / Espacios Confinados', category: 'Higiene Ocupacional', unit: 'Punto', norm: 'COVENIN 2253 / OSHA', desc: 'Detección de CO, H₂S, O₂ y %LEL con detector multigás Gas Alert Microclip calibrado.' },
+      { id: '907ba9a9-e5b0-477f-ac3a-be08d73adf96', name: 'Elaboración de Propuesta de Programa SST (PSST — NT-04-2023)', category: 'Legal e INPSASEL', unit: 'Programa', norm: 'LOPCYMAT / NT-04-2023', desc: 'Diseño participativo integral del PSST con levantamiento de procesos peligrosos y planes de trabajo.' },
+      { id: '8778cb05-56fa-420e-9e1b-d8749ffbb396', name: 'Auditoría de Gestión y Administración del Servicio SST (SSST)', category: 'Legal e INPSASEL', unit: 'Auditoría', norm: 'NT-03-2016 / INPSASEL', desc: 'Diagnóstico técnico-legal de conformidad del SSST y brechas ante posibles fiscalizaciones.' },
+      { id: '936b237f-d7fe-4e93-aa66-0cdf3caa1fe9', name: 'Conformación y Registro de Comité de Seguridad y Salud Laboral (CSSL)', category: 'Legal e INPSASEL', unit: 'Proceso', norm: 'LOPCYMAT / INPSASEL', desc: 'Asesoría, documentación y acompañamiento para registro formal del CSSL.' },
+      { id: '1a0b248c-62d1-4900-bed1-b815982a726e', name: 'Proceso de Elección y Registro de Delegados(as) de Prevención', category: 'Legal e INPSASEL', unit: 'Proceso', norm: 'LOPCYMAT / INPSASEL', desc: 'Acompañamiento técnico-legal integral para elección y registro de delegados.' },
+      { id: '3adf98bc-0fd0-4bd0-b260-c3750bb06188', name: 'Licencia Software ERGOEXPRESS (36 Metodologías + 16h Formación)', category: 'Salud y Software', unit: 'Licencia', norm: 'Uso Ilimitado de Puestos', desc: 'Software propio para evaluaciones ergonómicas con 36 metodologías científicas y capacitación incluida.' },
+      { id: '10e193d4-178a-4c97-9e03-5e7c24f4621a', name: 'Audiometría Ocupacional por Trabajador (In-Company)', category: 'Salud y Software', unit: 'Trabajador', norm: 'LOPCYMAT / Vigilancia Médica', desc: 'Evaluación auditiva en instalaciones del cliente con interpretación e informe clínico.' },
+      { id: 'b0c6efdf-678e-44f6-bfe5-aa24d4572b09', name: 'Espirometría Ocupacional por Trabajador (In-Company)', category: 'Salud y Software', unit: 'Trabajador', norm: 'LOPCYMAT / NT-04-2023', desc: 'Evaluación de función pulmonar en sitio con informe individual y recomendaciones.' }
+    ];
+
+    // =========================================================================
+    // 2. PRODUCTION CRM WEBHOOK CONFIG (EDITAR ANTES DE SUBIR A VERCEL)
+    // =========================================================================
+    // Pega aquí tu URL /exec de Google Apps Script y tu WEB_INTAKE_TOKEN para
+    // que cualquier visitante envíe solicitudes automáticamente al CRM:
+    const DEFAULT_CRM_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxd02_nG9gjFjSIZpKY2Pv1EryUCq21X4m1lBXTltmrxweTPsXMlYtFmpr2JvSCgQ-U/exec';
+    const DEFAULT_WEB_INTAKE_TOKEN = 'ERGO-WEB-2026-INTAKE-9C4E7A2B1D';
+
+    // =========================================================================
+    // 2B. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      lang: 'es',
+      selectedCategory: 'Todos',
+      searchQuery: '',
+            cart: [
+        // Pre-populate 1 representative item so the quote calculator opens immediately useful
+        { id: '30adfd4f-9ada-4b23-87b7-85ee58c9bbbb', name: 'Evaluación de Ruido Laboral (Sonometrías y Dosimetrías) por puesto', unit: 'Puesto', qty: 4 }
+      ],
+      history: [],
+      activeQuote: null,
+      crmConfig: {
+        gasUrl: DEFAULT_CRM_WEBHOOK_URL,
+        webToken: DEFAULT_WEB_INTAKE_TOKEN
+      }
+    };
+
+    const I18N = {
+      es: {
+        tagline: 'Seguridad, Ergonomía e Higiene',
+        nav_about: 'Identidad',
+        nav_services: 'Especialidades',
+        nav_method: 'Metodología',
+        nav_quote: 'Solicitudes',
+        nav_contact: 'Contacto',
+        cta_quote: 'Solicitar Estudio',
+        hero_badge: 'LOPCYMAT · INPSASEL · COVENIN (SENCAMER) · ISO 45001 · NIOSH · ACGIH',
+        hero_title: 'SOLUCIONES INTEGRALES EN SEGURIDAD, SALUD LABORAL, ERGONOMÍA E HIGIENE',
+        hero_subtitle: 'Su aliado estratégico técnico-legal y tecnológico en Venezuela. Garantizamos cumplimiento normativo auditable, continuidad operativa sin multas y aterrizaje normativo (Soft-Landing SST) en 72 horas para empresas consolidadas y nuevos inversionistas.',
+        hero_cta1: 'Solicitar Estudios en Línea',
+        hero_cta2: 'Diagnóstico Rápido 72h',
+        about_title: 'IDENTIDAD CORPORATIVA Y PROPUESTA DE VALOR',
+        spec_title: 'ESPECIALIDADES EN ERGONOMÍA, HIGIENE Y SST',
+        quote_title: 'SOLICITUD DE ESTUDIOS Y SERVICIOS TÉCNICOS'
+      },
+      en: {
+        tagline: 'Safety, Ergonomics & Hygiene',
+        nav_about: 'Identity',
+        nav_services: 'Specialties',
+        nav_method: 'Methodology',
+        nav_quote: 'Requests',
+        nav_contact: 'Contact',
+        cta_quote: 'Request Study',
+        hero_badge: 'LOPCYMAT · INPSASEL · COVENIN · ISO 45001 · NIOSH · ACGIH · OSHA',
+        hero_title: 'INTEGRATED SOLUTIONS IN OCCUPATIONAL SAFETY, HEALTH, ERGONOMICS & HYGIENE',
+        hero_subtitle: 'Your technical, regulatory, and digital partner in Venezuela. We deliver full local compliance, zero-fine operational continuity, and 72-hour OHS Soft-Landing for established plants and incoming international investors.',
+        hero_cta1: 'Request Studies Online',
+        hero_cta2: '72-Hour Fast-Track Diagnostic',
+        about_title: 'CORPORATE IDENTITY & VALUE PROPOSITION',
+        spec_title: 'ERGONOMICS, OCCUPATIONAL HYGIENE & OSH SPECIALTIES',
+        quote_title: 'TECHNICAL STUDIES & SERVICES REQUEST PORTAL'
+      }
+    };
+
+    // =========================================================================
+    // 3. UTILITIES & STORAGE
+    // =========================================================================
+    function loadPersistedState() {
+      try {
+        const savedCfg = localStorage.getItem('ergoexpress_web_crm_cfg');
+        if (savedCfg) {
+          const parsed = JSON.parse(savedCfg);
+          if (parsed && !parsed.disconnected) {
+            state.crmConfig = {
+              gasUrl: parsed.gasUrl || DEFAULT_CRM_WEBHOOK_URL,
+              webToken: parsed.webToken || DEFAULT_WEB_INTAKE_TOKEN
+            };
+          } else if (parsed && parsed.disconnected) {
+            state.crmConfig = { gasUrl: '', webToken: '', disconnected: true };
+          }
+        }
+        const savedHist = localStorage.getItem('ergoexpress_web_quotes');
+        if (savedHist) state.history = JSON.parse(savedHist);
+      } catch (err) {
+        // Safe fallback in restricted environments
+      }
+    }
+
+    function savePersistedState() {
+      try {
+        localStorage.setItem('ergoexpress_web_crm_cfg', JSON.stringify(state.crmConfig));
+        localStorage.setItem('ergoexpress_web_quotes', JSON.stringify(state.history.slice(0, 30)));
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function showToast(message, type = 'teal') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-700 text-white border-rose-800'
+        : type === 'success'
+          ? 'bg-emerald-700 text-white border-emerald-800'
+          : 'bg-tealcorp text-white border-tealcorp-dark';
+      el.className = `px-4 py-3 rounded-xl shadow-lg border text-xs font-semibold flex items-center gap-2 transition-all ${colors}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Copiado al portapapeles.', 'success');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copiado al portapapeles.', 'success');
+      } catch (e) {
+        showToast('No se pudo copiar automáticamente.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 4. RENDER FUNCTIONS (NO PUBLIC PRICES — LOCATION-BASED CRM QUOTING)
+    // =========================================================================
+    function renderCatalog() {
+      const container = document.getElementById('catalog-list');
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = CRM_SERVICES.filter(s => {
+        const matchCat = state.selectedCategory === 'Todos' || s.category === state.selectedCategory;
+        const matchText = !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.norm.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-sm text-slate-500 bg-tealcorp-mist/50 rounded-xl border border-techsilver">No se encontraron estudios con ese criterio. Use <strong>Solicitud Especial</strong> para agregar un requerimiento a la medida.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(s => {
+        const inCart = state.cart.find(c => c.id === s.id);
+        return `
+          <div class="p-3.5 rounded-xl border ${inCart ? 'border-tealcorp bg-tealcorp-mist/50' : 'border-techsilver bg-white'} hover:border-tealcorp transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-tealcorp-light text-tealcorp text-[10px] font-bold uppercase">${s.category}</span>
+                <span class="text-[10px] font-semibold text-slate-500">${s.norm}</span>
+              </div>
+              <div class="font-bold text-slate-900 text-sm leading-snug">${s.name}</div>
+              <p class="text-xs text-slate-600 line-clamp-2">${s.desc}</p>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-techsilver/60">
+              <div class="text-right">
+                <div class="text-[11px] font-bold text-tealcorp uppercase">A cotizar</div>
+                <div class="text-[10px] text-slate-500">por ${s.unit}</div>
+              </div>
+              <button type="button" data-add-id="${s.id}" class="catalog-add-btn px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-colors ${inCart ? 'bg-emerald-700 hover:bg-emerald-800 text-white' : 'bg-tealcorp hover:bg-tealcorp-dark text-white'}">
+                ${inCart ? `+1 (${inCart.qty} en lista)` : '+ Agregar'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      if (state.cart.length === 0) {
+        container.innerHTML = `<div class="py-6 text-center text-xs text-slate-500">Aún no ha seleccionado estudios. Haga clic en <strong>+ Agregar</strong> en el catálogo de la izquierda.</div>`;
+      } else {
+        container.innerHTML = state.cart.map(item => `
+          <div class="p-3 rounded-xl bg-tealcorp-mist/50 border border-techsilver flex items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-slate-800 text-xs leading-snug">${item.name}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Unidad: ${item.unit || 'unidad'} · Cotización formal en CRM</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-qty-dec="${item.id}" class="w-6 h-6 rounded border border-techsilver bg-white hover:bg-tealcorp hover:text-white font-bold text-xs flex items-center justify-center">-</button>
+              <input type="number" min="1" value="${item.qty}" data-qty-input="${item.id}" class="w-11 text-center py-0.5 rounded border border-techsilver bg-white text-xs font-bold" />
+              <button type="button" data-qty-inc="${item.id}" class="w-6 h-6 rounded border border-techsilver bg-white hover:bg-tealcorp hover:text-white font-bold text-xs flex items-center justify-center">+</button>
+              <button type="button" data-remove-id="${item.id}" class="ml-1 text-rose-600 hover:text-rose-800 text-xs font-bold px-1" title="Quitar">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const distinctCount = state.cart.length;
+      const totalUnits = state.cart.reduce((acc, it) => acc + (Number(it.qty) || 0), 0);
+      const elItems = document.getElementById('summary-items-count');
+      const elUnits = document.getElementById('summary-units-count');
+      if (elItems) elItems.textContent = String(distinctCount);
+      if (elUnits) elUnits.textContent = String(totalUnits);
+    }
+
+    function renderCrmStatus() {
+      const connected = Boolean(state.crmConfig.gasUrl && state.crmConfig.gasUrl.startsWith('https://'));
+      const pill = document.getElementById('crm-modal-status-pill');
+      if (pill) {
+        if (connected) {
+          pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 self-start sm:self-center shrink-0';
+          pill.textContent = 'Webhook Activo (Recepción + Alertas)';
+        } else {
+          pill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 self-start sm:self-center shrink-0';
+          pill.textContent = 'Sin Webhook Configurado';
+        }
+      }
+      const badge = document.getElementById('history-count-badge');
+      if (badge) badge.textContent = String(state.history.length);
+    }
+
+    function renderHistoryModal() {
+      const list = document.getElementById('history-list');
+      if (state.history.length === 0) {
+        list.innerHTML = `<div class="py-10 text-center text-sm text-slate-500">Todavía no ha enviado solicitudes en esta sesión.</div>`;
+        return;
+      }
+      list.innerHTML = state.history.map((q, idx) => `
+        <div class="p-4 rounded-xl border border-techsilver bg-tealcorp-mist/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-tealcorp text-sm">${q.cotizacion.numero}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${q.crmSynced ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                ${q.crmSynced ? 'Registrada en CRM' : 'Comprobante local'}
+              </span>
+            </div>
+            <div class="text-xs font-bold text-slate-800 mt-0.5">${q.contacto.razonSocial} (${q.contacto.rif})</div>
+            <div class="text-[11px] text-slate-500">${q.fechaLegible} · ${q.contacto.estado} · ${q.cotizacion.detalleJSON.items.length} estudio(s)</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-view-hist="${idx}" class="hist-view-btn px-3 py-1.5 rounded-lg bg-tealcorp hover:bg-tealcorp-dark text-white text-xs font-bold">Ver Comprobante</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openQuoteDocumentModal(quoteRecord) {
+      state.activeQuote = quoteRecord;
+      const c = quoteRecord.contacto;
+      const q = quoteRecord.cotizacion;
+
+      document.getElementById('doc-quote-number').textContent = 'SOLICITUD ' + q.numero;
+      document.getElementById('doc-quote-date').textContent = 'Fecha: ' + quoteRecord.fechaLegible;
+      document.getElementById('doc-client-name').textContent = c.razonSocial;
+      document.getElementById('doc-client-rif').textContent = c.rif;
+      document.getElementById('doc-client-dir').textContent = (c.direccion ? c.direccion + ', ' : '') + c.estado;
+      document.getElementById('doc-client-contact').textContent = c.personaContacto;
+      document.getElementById('doc-client-comm').textContent = `${c.telefonos} · ${c.email}`;
+      document.getElementById('doc-req-type').textContent = quoteRecord.tipoSolicitud + (quoteRecord.trabajadores ? ` (${quoteRecord.trabajadores})` : '');
+
+      const tbody = document.getElementById('doc-items-tbody');
+      tbody.innerHTML = q.detalleJSON.items.map(it => `
+        <tr>
+          <td class="py-2.5 px-3 font-semibold text-slate-800">${it.desc}</td>
+          <td class="py-2.5 px-3 text-center text-slate-600">${it.unit || 'unidad'}</td>
+          <td class="py-2.5 px-3 text-center font-bold text-tealcorp">${it.qty}</td>
+        </tr>
+      `).join('');
+
+      const notesWrap = document.getElementById('doc-notes-wrap');
+      if (q.notas && q.notas.trim()) {
+        notesWrap.classList.remove('hidden');
+        document.getElementById('doc-notes-text').textContent = q.notas;
+      } else {
+        notesWrap.classList.add('hidden');
+      }
+
+      const badge = document.getElementById('modal-crm-sync-badge');
+      if (quoteRecord.crmSynced) {
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 font-semibold';
+        badge.textContent = 'Registrada · Equipo notificado';
+      } else {
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/40 font-semibold';
+        badge.textContent = 'Comprobante emitido';
+      }
+
+      document.getElementById('modal-quote-doc').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 5. CART & SERVICE REQUEST ACTIONS
+    // =========================================================================
+    function addServiceToCart(serviceId) {
+      const svc = CRM_SERVICES.find(s => s.id === serviceId);
+      if (!svc) return;
+      const existing = state.cart.find(c => c.id === svc.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: svc.id, name: svc.name, unit: svc.unit, qty: 1 });
+      }
+      renderCatalog();
+      renderCart();
+      showToast(`Agregado: ${svc.name.slice(0, 48)}...`);
+    }
+
+    async function handleQuoteSubmit(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('form-error-msg');
+      errBox.classList.add('hidden');
+
+      if (state.cart.length === 0) {
+        errBox.textContent = 'Seleccione al menos un estudio o servicio del catálogo antes de enviar la solicitud.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const razonSocial = document.getElementById('f-razon').value.trim();
+      const rif = document.getElementById('f-rif').value.trim().toUpperCase();
+      const personaContacto = document.getElementById('f-contacto').value.trim();
+      const telefonos = document.getElementById('f-telefono').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const estado = document.getElementById('f-estado').value;
+      const direccion = document.getElementById('f-direccion').value.trim();
+      const tipoSolicitud = document.getElementById('f-tipo-solicitud').value;
+      const trabajadores = document.getElementById('f-trabajadores').value.trim();
+      const notas = document.getElementById('f-notas').value.trim();
+
+      if (!razonSocial || !rif || !personaContacto || !telefonos || !email || !direccion) {
+        errBox.textContent = 'Complete todos los campos obligatorios marcados con asterisco (*), incluida la ubicación del centro de trabajo.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const now = new Date();
+      const seq = String(state.history.length + 1).padStart(4, '0');
+      const numero = `SOL-${now.getFullYear()}-${seq}`;
+      const fechaLegible = now.toLocaleDateString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+      // Payload compatible with ERGOEXPRESS CRM (Contactos + Cotizaciones en estado Solicitud Web sin precios públicos)
+      const payload = {
+        action: 'WEB_SUBMIT_QUOTE',
+        webToken: state.crmConfig.webToken || '',
+        fechaLegible,
+        tipoSolicitud,
+        trabajadores,
+        crmSynced: false,
+        contacto: {
+          razonSocial,
+          rif,
+          personaContacto,
+          telefonos,
+          email,
+          direccion,
+          estado,
+          tipo: 'prospecto_web',
+          etapaPipeline: 'Nuevo',
+          notas: `[${tipoSolicitud}] Ubicación: ${direccion}, ${estado}. ${trabajadores ? 'Nómina: ' + trabajadores + '. ' : ''}${notas}`
+        },
+        cotizacion: {
+          numero,
+          fecha: now.toISOString(),
+          validezDias: 5,
+          estado: 'Solicitud Web',
+          totalUSD: 0,
+          totalVES: 0,
+          notas,
+          detalleJSON: {
+            items: state.cart.map(it => ({
+              id: it.id,
+              desc: it.name,
+              unit: it.unit || 'unidad',
+              qty: Number(it.qty),
+              price: 0
+            })),
+            vendedor: 'Portal Web ERGOEXPRESS',
+            tipoSolicitud,
+            ubicacionEjecucion: `${direccion}, ${estado}`
+          }
+        }
+      };
+
+      // Attempt live sync ONLY if user configured an HTTPS Google Apps Script endpoint
+      const btnSubmit = document.getElementById('btn-submit-quote');
+      btnSubmit.disabled = true;
+      btnSubmit.classList.add('opacity-75');
+
+      if (state.crmConfig.gasUrl && state.crmConfig.gasUrl.startsWith('https://')) {
+        try {
+          const res = await fetch(state.crmConfig.gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (data && data.success) {
+            payload.crmSynced = true;
+            showToast('Solicitud registrada en vivo en ERGOEXPRESS CRM.', 'success');
+          } else {
+            showToast('Solicitud registrada localmente. Respuesta CRM: ' + (data.error || 'verifique token'), 'error');
+          }
+        } catch (err) {
+          showToast('Solicitud registrada localmente. No se pudo contactar al webhook configurado.', 'error');
+        }
+      } else {
+        showToast('Comprobante de solicitud generado. Puede descargar PDF o enviar por WhatsApp.', 'success');
+      }
+
+      btnSubmit.disabled = false;
+      btnSubmit.classList.remove('opacity-75');
+
+      state.history.unshift(payload);
+      savePersistedState();
+      renderCrmStatus();
+      openQuoteDocumentModal(payload);
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('btn-lang-toggle').textContent = lang === 'es' ? 'EN / ES' : 'ES / EN';
+      showToast(lang === 'es' ? 'Idioma cambiado a Español.' : 'Language switched to English.');
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadPersistedState();
+      renderCatalog();
+      renderCart();
+      renderCrmStatus();
+      if (window.lucide) window.lucide.createIcons();
+
+      // Mobile menu
+      const mobileMenu = document.getElementById('mobile-menu');
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Language toggle
+      document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+        applyLanguage(state.lang === 'es' ? 'en' : 'es');
+      });
+
+      // Fast-track 72h CTA
+      document.getElementById('btn-fast-track').addEventListener('click', () => {
+        document.getElementById('f-tipo-solicitud').value = 'Diagnóstico 72h';
+        document.getElementById('cotizador').scrollIntoView({ behavior: 'smooth' });
+        showToast('Modalidad "Diagnóstico Rápido 72h" preseleccionada en el cotizador.');
+      });
+
+      // Specialty tabs
+      document.querySelectorAll('.spec-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-spec-tab');
+          document.querySelectorAll('.spec-tab-btn').forEach(b => {
+            b.classList.remove('tab-active');
+            b.classList.add('tab-inactive');
+          });
+          btn.classList.add('tab-active');
+          btn.classList.remove('tab-inactive');
+          document.querySelectorAll('.spec-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById('spec-panel-' + target).classList.remove('hidden');
+        });
+      });
+
+      // Quick-add buttons inside Specialty tabs
+      document.querySelectorAll('.quick-add-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-quick-add');
+          addServiceToCart(id);
+          document.getElementById('cotizador').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Catalog search & category filter
+      document.getElementById('catalog-search').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderCatalog();
+      });
+
+      document.getElementById('catalog-categories').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-btn');
+        if (!btn) return;
+        state.selectedCategory = btn.getAttribute('data-cat');
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.classList.remove('cat-active');
+          b.classList.add('cat-inactive');
+        });
+        btn.classList.add('cat-active');
+        btn.classList.remove('cat-inactive');
+        renderCatalog();
+      });
+
+      // Catalog add delegation
+      document.getElementById('catalog-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('.catalog-add-btn');
+        if (!btn) return;
+        addServiceToCart(btn.getAttribute('data-add-id'));
+      });
+
+      // Custom item toggle & add
+      const customBox = document.getElementById('custom-item-box');
+      document.getElementById('btn-toggle-custom-item').addEventListener('click', () => customBox.classList.toggle('hidden'));
+      document.getElementById('btn-close-custom-item').addEventListener('click', () => customBox.classList.add('hidden'));
+      document.getElementById('btn-add-custom-item').addEventListener('click', () => {
+        const name = document.getElementById('custom-item-name').value.trim();
+        const qty = Math.max(1, parseInt(document.getElementById('custom-item-qty').value, 10) || 1);
+        if (!name) {
+          showToast('Escriba la descripción del servicio requerido.', 'error');
+          return;
+        }
+        state.cart.push({ id: 'CUSTOM-' + Date.now(), name, unit: 'Servicio', qty });
+        document.getElementById('custom-item-name').value = '';
+        document.getElementById('custom-item-qty').value = '1';
+        customBox.classList.add('hidden');
+        renderCart();
+        showToast('Solicitud especial agregada a la lista.');
+      });
+
+      // Cart quantity controls delegation
+      const cartEl = document.getElementById('cart-items-container');
+      cartEl.addEventListener('click', (e) => {
+        const dec = e.target.closest('[data-qty-dec]');
+        const inc = e.target.closest('[data-qty-inc]');
+        const rem = e.target.closest('[data-remove-id]');
+        if (dec) {
+          const item = state.cart.find(c => c.id === dec.getAttribute('data-qty-dec'));
+          if (item) {
+            item.qty = Math.max(1, item.qty - 1);
+            renderCart();
+            renderCatalog();
+          }
+        } else if (inc) {
+          const item = state.cart.find(c => c.id === inc.getAttribute('data-qty-inc'));
+          if (item) {
+            item.qty += 1;
+            renderCart();
+            renderCatalog();
+          }
+        } else if (rem) {
+          const id = rem.getAttribute('data-remove-id');
+          state.cart = state.cart.filter(c => c.id !== id);
+          renderCart();
+          renderCatalog();
+        }
+      });
+
+      cartEl.addEventListener('change', (e) => {
+        const inp = e.target.closest('[data-qty-input]');
+        if (!inp) return;
+        const item = state.cart.find(c => c.id === inp.getAttribute('data-qty-input'));
+        if (item) {
+          item.qty = Math.max(1, parseInt(inp.value, 10) || 1);
+          renderCart();
+          renderCatalog();
+        }
+      });
+
+      document.getElementById('btn-clear-cart').addEventListener('click', () => {
+        state.cart = [];
+        renderCart();
+        renderCatalog();
+        showToast('Lista de partidas vaciada.');
+      });
+
+      // Service request form submit
+      document.getElementById('quote-request-form').addEventListener('submit', handleQuoteSubmit);
+
+      // Request receipt modal actions
+      document.getElementById('btn-close-quote-modal').addEventListener('click', () => {
+        document.getElementById('modal-quote-doc').classList.add('hidden');
+      });
+      function downloadRequestPDF(quoteRecord) {
+        if (!quoteRecord) return;
+        const c = quoteRecord.contacto || {};
+        const q = quoteRecord.cotizacion || {};
+        const items = (q.detalleJSON && q.detalleJSON.items) ? q.detalleJSON.items : [];
+        const fileBase = `${q.numero || 'SOLICITUD'}_ERGOEXPRESS`;
+
+        try {
+          if (window.jspdf && window.jspdf.jsPDF) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'mm', format: 'letter' });
+            const pageW = doc.internal.pageSize.getWidth();
+            const margin = 16;
+
+            // Header Deep Teal Band
+            doc.setFillColor(0, 96, 100);
+            doc.rect(0, 0, pageW, 34, 'F');
+
+            // Try adding circular logo
+            try {
+              const logoEl = document.querySelector('#quote-print-area img');
+              if (logoEl && logoEl.complete && logoEl.naturalWidth > 0) {
+                let logoDataUrl = logoEl.src.startsWith('data:image/png') ? logoEl.src : '';
+                if (!logoDataUrl) {
+                  const canvas = document.createElement('canvas');
+                  canvas.width = logoEl.naturalWidth;
+                  canvas.height = logoEl.naturalHeight;
+                  const ctx = canvas.getContext('2d');
+                  if (ctx) {
+                    ctx.drawImage(logoEl, 0, 0);
+                    logoDataUrl = canvas.toDataURL('image/png');
+                  }
+                }
+                if (logoDataUrl) {
+                  doc.addImage(logoDataUrl, 'PNG', margin, 5, 24, 24);
+                }
+              }
+            } catch (_) {}
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(16);
+            doc.text('ERGOEXPRESS, C.A.', margin + 28, 13);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.5);
+            doc.text('RIF: J-50251246-2 · Soluciones Globales en Seguridad, Ergonomia e Higiene', margin + 28, 19);
+            doc.text('San Joaquin, Edo. Carabobo · +58 424-4736489 / +58 412-4116804 · ergoexpressca@gmail.com', margin + 28, 24.5);
+
+            // Right Folio Box
+            doc.setFillColor(244, 248, 249);
+            doc.roundedRect(pageW - 72, 40, 56, 20, 2, 2, 'F');
+            doc.setTextColor(0, 96, 100);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8);
+            doc.text('COMPROBANTE DE SOLICITUD', pageW - 44, 46, { align: 'center' });
+            doc.setFontSize(11);
+            doc.text(String(q.numero || 'SOL-WEB'), pageW - 44, 52, { align: 'center' });
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(71, 85, 105);
+            doc.setFontSize(8);
+            doc.text('Fecha: ' + (quoteRecord.fechaLegible || ''), pageW - 44, 57.5, { align: 'center' });
+
+            // Client & Location Section
+            let y = 44;
+            doc.setTextColor(0, 96, 100);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10);
+            doc.text('DATOS DE LA EMPRESA SOLICITANTE', margin, y);
+            y += 6;
+            doc.setTextColor(30, 41, 59);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9.5);
+            doc.text(`${c.razonSocial || ''} (RIF: ${c.rif || ''})`, margin, y);
+            y += 5;
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.5);
+            doc.text(`Contacto: ${c.personaContacto || ''} · Tel: ${c.telefonos || ''} · Email: ${c.email || ''}`, margin, y);
+            y += 5;
+            const locLines = doc.splitTextToSize(`Ubicacion de Ejecucion: ${c.direccion || ''}, ${c.estado || ''}`, pageW - margin * 2 - 60);
+            doc.text(locLines, margin, y);
+            y += locLines.length * 4.5 + 2;
+            doc.text(`Modalidad: ${quoteRecord.tipoSolicitud || 'Solicitud de Cotizacion'}${quoteRecord.trabajadores ? ' (' + quoteRecord.trabajadores + ')' : ''}`, margin, y);
+            y += 8;
+
+            // Table Header
+            doc.setFillColor(0, 96, 100);
+            doc.rect(margin, y, pageW - margin * 2, 8, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8.5);
+            doc.text('ESTUDIO / SERVICIO SOLICITADO', margin + 3, y + 5.3);
+            doc.text('UNIDAD', pageW - margin - 42, y + 5.3, { align: 'center' });
+            doc.text('CANT.', pageW - margin - 12, y + 5.3, { align: 'center' });
+            y += 10;
+
+            // Table Rows
+            doc.setTextColor(30, 41, 59);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.5);
+            items.forEach((it, idx) => {
+              const descLines = doc.splitTextToSize(String(it.desc || ''), pageW - margin * 2 - 58);
+              const rowH = Math.max(7, descLines.length * 4.2 + 3);
+              if (y + rowH > 245) {
+                doc.addPage();
+                y = 20;
+              }
+              if (idx % 2 === 1) {
+                doc.setFillColor(244, 248, 249);
+                doc.rect(margin, y - 2, pageW - margin * 2, rowH, 'F');
+              }
+              doc.text(descLines, margin + 3, y + 2.5);
+              doc.text(String(it.unit || 'unidad'), pageW - margin - 42, y + 2.5, { align: 'center' });
+              doc.setFont('helvetica', 'bold');
+              doc.text(String(it.qty || 1), pageW - margin - 12, y + 2.5, { align: 'center' });
+              doc.setFont('helvetica', 'normal');
+              y += rowH;
+            });
+
+            y += 6;
+            // Notice Box (No prices, formal quote from CRM)
+            doc.setFillColor(244, 248, 249);
+            doc.setDrawColor(207, 216, 220);
+            const noteText =
+              'PROXIMO PASO: Su solicitud ha sido registrada para evaluacion tecnica y logistica segun la ubicacion geografica indicada. ' +
+              'ERGOEXPRESS, C.A. emitira su cotizacion formal oficial directamente desde nuestro sistema de gestion.' +
+              (q.notas ? ' | Observaciones: ' + q.notas : '');
+            const noteLines = doc.splitTextToSize(noteText, pageW - margin * 2 - 8);
+            const boxH = noteLines.length * 4.5 + 8;
+            if (y + boxH > 260) { doc.addPage(); y = 20; }
+            doc.roundedRect(margin, y, pageW - margin * 2, boxH, 2, 2, 'FD');
+            doc.setTextColor(51, 65, 85);
+            doc.setFontSize(8.5);
+            doc.text(noteLines, margin + 4, y + 6);
+
+            // Footer
+            doc.setTextColor(100, 116, 139);
+            doc.setFontSize(7.5);
+            doc.text('ERGOEXPRESS, C.A. · RIF: J-50251246-2 · Comprobante de Solicitud de Estudios (Sin montos - Cotizacion formal via CRM)', pageW / 2, 268, { align: 'center' });
+
+            doc.save(`${fileBase}.pdf`);
+            showToast(`PDF descargado: ${fileBase}.pdf`, 'success');
+            return;
+          }
+        } catch (err) {
+          console.error('PDF generation fallback:', err);
+        }
+
+        // Fallback: downloadable standalone HTML receipt
+        const areaHtml = document.getElementById('quote-print-area').innerHTML;
+        const standalone = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${fileBase}</title><style>body{font-family:Arial,sans-serif;max-width:820px;margin:24px auto;color:#1e293b;padding:0 16px;}table{width:100%;border-collapse:collapse;margin:16px 0;}th{background:#006064;color:#fff;padding:8px;text-align:left;}td{border-bottom:1px solid #cfd8dc;padding:8px;}</style></head><body>${areaHtml}</body></html>`;
+        const blob = new Blob([standalone], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${fileBase}.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Comprobante descargado: ${fileBase}.html`, 'success');
+      }
+
+      document.getElementById('btn-print-quote').addEventListener('click', () => downloadRequestPDF(state.activeQuote));
+
+      // Test CRM Webhook & Alerts button inside Admin Modal
+      document.getElementById('btn-test-crm-alerts').addEventListener('click', async () => {
+        const url = document.getElementById('cfg-gas-url').value.trim();
+        const token = document.getElementById('cfg-web-token').value.trim();
+        const resBox = document.getElementById('crm-test-result');
+        resBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-rose-50', 'border-rose-200', 'text-rose-800');
+        if (!url || !url.startsWith('https://')) {
+          resBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+          resBox.textContent = 'Primero ingresa la URL https:// de tu Web App de Google Apps Script y guarda la conexión.';
+          return;
+        }
+        resBox.classList.add('bg-slate-50', 'border-techsilver', 'text-slate-700');
+        resBox.textContent = 'Enviando prueba de conexión y alertas a ERGOEXPRESS CRM...';
+        try {
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'WEB_TEST_ALERT',
+              webToken: token,
+              tipoSolicitud: 'Prueba de Alertas Web',
+              contacto: { razonSocial: 'PRUEBA SISTEMA WEB', rif: 'J-00000000-0', personaContacto: 'Administrador', telefonos: '04244736489', email: 'francisco.rojasp@gmail.com', estado: 'Carabobo', direccion: 'San Joaquín' },
+              cotizacion: { numero: 'TEST-ALERTA', notas: 'Verificación de alertas Correo, WhatsApp y Telegram.', detalleJSON: { items: [{ desc: 'Prueba de recepción de solicitud web', unit: 'prueba', qty: 1 }] } }
+            })
+          });
+          const data = await resp.json();
+          if (data && data.success) {
+            const al = data.alertas || {};
+            resBox.className = 'p-3 rounded-lg text-xs font-medium border bg-emerald-50 border-emerald-200 text-emerald-800';
+            resBox.textContent = `Conexión exitosa. Alertas enviadas → Correo: ${al.email || 0} · WhatsApp: ${al.whatsapp || 0} · Telegram: ${al.telegram || 0}. (Si WhatsApp o Telegram marca 0, verifica recordatorios_whatsapp_url / recordatorios_telegram_url en tu hoja Configuracion).`;
+          } else {
+            resBox.className = 'p-3 rounded-lg text-xs font-medium border bg-rose-50 border-rose-200 text-rose-800';
+            resBox.textContent = 'Respuesta del CRM: ' + (data.error || 'Verifica que hayas pegado y publicado el nuevo código en Code_blindado.gs y ejecutado inicializarAlertasWebCRM().');
+          }
+        } catch (err) {
+          resBox.className = 'p-3 rounded-lg text-xs font-medium border bg-rose-50 border-rose-200 text-rose-800';
+          resBox.textContent = 'No se pudo conectar con el Web App. Verifica que la implementación de Apps Script esté publicada con acceso "Cualquier persona" y la URL termine en /exec.';
+        }
+      });
+      document.getElementById('btn-whatsapp-quote').addEventListener('click', () => {
+        if (!state.activeQuote) return;
+        const c = state.activeQuote.contacto;
+        const q = state.activeQuote.cotizacion;
+        const lines = [
+          `Hola ERGOEXPRESS, C.A., envío mi Solicitud de Estudios ${q.numero}:`,
+          `Empresa: ${c.razonSocial} (${c.rif})`,
+          `Contacto: ${c.personaContacto}`,
+          `Ubicación: ${c.direccion}, ${c.estado}`,
+          `Estudios solicitados: ${q.detalleJSON.items.map(i => `${i.qty}x ${i.desc}`).join(' | ')}`
+        ];
+        window.open('https://wa.me/584244736489?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      });
+
+      // CRM Config Modal
+      const openCrmModal = () => {
+        document.getElementById('cfg-gas-url').value = state.crmConfig.gasUrl || '';
+        document.getElementById('cfg-web-token').value = state.crmConfig.webToken || '';
+        document.getElementById('modal-crm-config').classList.remove('hidden');
+      };
+      document.getElementById('btn-open-crm-modal-footer').addEventListener('click', openCrmModal);
+      document.getElementById('btn-close-crm-modal').addEventListener('click', () => {
+        document.getElementById('modal-crm-config').classList.add('hidden');
+      });
+
+      document.getElementById('btn-save-crm-config').addEventListener('click', () => {
+        const url = document.getElementById('cfg-gas-url').value.trim();
+        const token = document.getElementById('cfg-web-token').value.trim();
+        if (url && !url.startsWith('https://')) {
+          showToast('La URL del Web App debe comenzar por https://', 'error');
+          return;
+        }
+        state.crmConfig = { gasUrl: url, webToken: token };
+        savePersistedState();
+        renderCrmStatus();
+        document.getElementById('modal-crm-config').classList.add('hidden');
+        showToast(url ? 'Conexión con ERGOEXPRESS CRM guardada.' : 'Modo local activado.', 'success');
+      });
+
+      document.getElementById('btn-clear-crm-config').addEventListener('click', () => {
+        state.crmConfig = { gasUrl: '', webToken: '', disconnected: true };
+        document.getElementById('cfg-gas-url').value = '';
+        document.getElementById('cfg-web-token').value = '';
+        savePersistedState();
+        renderCrmStatus();
+        showToast('Webhook desconectado. Operando en modo local.');
+      });
+
+      document.getElementById('btn-copy-gas-code').addEventListener('click', () => {
+        copyTextSafe(document.getElementById('gas-snippet-code').textContent);
+      });
+
+      // History Modal
+      const openHistory = () => {
+        renderHistoryModal();
+        document.getElementById('modal-history').classList.remove('hidden');
+      };
+      document.getElementById('btn-open-history').addEventListener('click', openHistory);
+      document.getElementById('btn-open-history-mobile').addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        openHistory();
+      });
+      document.getElementById('btn-close-history').addEventListener('click', () => {
+        document.getElementById('modal-history').classList.add('hidden');
+      });
+      document.getElementById('history-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('.hist-view-btn');
+        if (!btn) return;
+        const idx = parseInt(btn.getAttribute('data-view-hist'), 10);
+        if (!isNaN(idx) && state.history[idx]) {
+          document.getElementById('modal-history').classList.add('hidden');
+          openQuoteDocumentModal(state.history[idx]);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
